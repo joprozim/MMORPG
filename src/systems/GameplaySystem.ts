@@ -246,7 +246,7 @@ export class GameplaySystem {
       mob.root.position.y = Math.abs(Math.sin(performance.now() * 0.004 + mob.root.position.x)) * 0.07;
       if (distance < 1.15 && mob.attackTimer <= 0) {
         mob.attackTimer = 1.15;
-        this.player.stats.hp = Math.max(0, this.player.stats.hp - Math.max(1, 7 - this.player.stats.armorDefense - this.player.stats.defense * 0.25 - (this.input.state.defending ? 3 : 0)));
+        if (!this.player.isInvulnerable) this.player.stats.hp = Math.max(0, this.player.stats.hp - Math.max(1, 7 * (this.input.state.defending ? 0.38 : 1) - this.player.stats.armorDefense - this.player.stats.defense * 0.25));
         this.showMessage("Um monstro acertou você!");
       }
     }
