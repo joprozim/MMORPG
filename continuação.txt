@@ -14,10 +14,13 @@ Legenda:
 
 - [x] Criado o package.json com scripts do Vite, TypeScript e dependência Three.js.
 - [x] Criado index.html com o canvas do jogo, elementos iniciais da HUD e entrada do Vite.
+- [x] Atualizado index.html com interface de controles touch: joystick, atacar, correr, três botões de habilidade, usar/interagir e bolsa.
 - [x] Criado tsconfig.json com configuração TypeScript estrita.
 - [x] Criado src/style.css com estilos iniciais do jogo e da HUD.
+- [x] Atualizado src/style.css com layout responsivo e botões/joystick para telas touch, incluindo áreas seguras do celular.
 - [x] Criado src/core/EventBus.ts para comunicação por eventos.
 - [x] Criado src/core/InputManager.ts com controles de teclado (WASD/setas), mira pelo mouse e suporte inicial ao zoom pela roda.
+- [x] Atualizado src/core/InputManager.ts com joystick virtual por toque e leitura de botões na tela para celular.
 - [x] Criado src/core/GameEngine.ts com inicialização do Three.js, cena, renderizador, câmera, iluminação, loop de animação e redimensionamento.
 - [x] Criado src/world/DungeonGenerator.ts para gerar salas, corredores, paredes e posições de elementos do mapa.
 - [x] Criado src/world/ChunkBuilder.ts para montar visualmente o piso, paredes e marcadores do cenário.
@@ -34,6 +37,8 @@ Legenda:
 - [x] Existe um personagem controlável com movimentação básica.
 - [x] Existe câmera que acompanha o personagem e zoom.
 - [x] Existe uma HUD inicial com indicador de vida.
+- [x] Existe uma camada de controles touch para celular com joystick e botões na tela.
+- [~] Os botões de ataque e habilidades já enviam estados de entrada, mas ainda não executam ações no jogo porque o sistema de combate e habilidades não foi implementado.
 - [ ] Ainda NÃO é um MMORPG completo.
 - [ ] Ainda NÃO há multiplayer funcional.
 - [ ] Ainda NÃO há combate funcional.
@@ -49,7 +54,8 @@ Legenda:
 - [ ] Implementar transições entre áreas, salas e masmorras.
 - [ ] Criar o mundo central/hub (HubWorld.ts).
 - [ ] Melhorar geração procedural e variedade dos mapas.
-- [ ] Adicionar controles para dispositivos móveis, se necessário.
+- [x] Criar controles touch básicos para dispositivos móveis (joystick virtual e botões na tela).
+- [ ] Ajustar e testar os controles em diferentes tamanhos de celular.
 
 ### Entidades e combate
 - [ ] Criar Enemy.ts com inimigos que se movimentam e perseguem o jogador.
@@ -89,6 +95,7 @@ Legenda:
 - [ ] Instalar dependências e executar npm run build.
 - [ ] Corrigir erros de TypeScript ou de build encontrados.
 - [ ] Executar o jogo no navegador e testar teclado, mouse, câmera e geração do mapa.
+- [ ] Testar joystick virtual e botões touch em um celular real.
 - [ ] Testar colisões, combate, interface e salvamento conforme forem implementados.
 - [ ] Atualizar este arquivo sempre que uma tarefa mudar de estado.
 - [ ] Atualizar o README quando os comandos e sistemas do jogo evoluírem.
@@ -96,11 +103,11 @@ Legenda:
 ## 4. Arquivos que já foram criados
 
 - [x] package.json
-- [x] index.html
+- [x] index.html (inclui a camada de controles mobile)
 - [x] tsconfig.json
-- [x] src/style.css
+- [x] src/style.css (inclui estilos responsivos mobile)
 - [x] src/core/EventBus.ts
-- [x] src/core/InputManager.ts
+- [x] src/core/InputManager.ts (inclui joystick e entradas touch)
 - [x] src/core/GameEngine.ts
 - [x] src/world/DungeonGenerator.ts
 - [x] src/world/ChunkBuilder.ts
@@ -126,5 +133,13 @@ Antes de continuar o desenvolvimento:
 4. Não marcar uma tarefa como FEITO só porque foi planejada ou descrita: marcar como FEITO somente depois de implementar e conferir.
 5. Se uma etapa estiver pela metade, usar PARCIAL.
 6. Ao terminar novas alterações, atualizar este arquivo com os novos arquivos criados e o estado real de cada tarefa.
+
+## 7. Implementação mais recente — controles para celular
+
+- [x] Adicionado joystick virtual no lado esquerdo da tela para movimentação por toque.
+- [x] Adicionados botões na tela: ATACAR, CORRER, habilidades 1/2/3, USAR e BOLSA.
+- [x] Os botões atualizam os estados de entrada do jogo; ataque e habilidades ainda aguardam a implementação dos sistemas correspondentes.
+- [x] CSS adaptado para telas touch, orientação horizontal curta e recortes/áreas seguras do aparelho.
+- [ ] Não foi executado build nem teste em aparelho real nesta etapa.
 
 Última atualização: 2026-12-05.
