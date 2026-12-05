@@ -171,8 +171,10 @@ export class GameplaySystem {
     this.fireCooldown = 0.42;
     direction.y = 0.035;
     direction.normalize();
-    const arrowMat = new THREE.MeshStandardMaterial({ color: 0xd7c29a, metalness: 0.25, roughness: 0.5 });
-    const mesh = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.62, 6), arrowMat);
+    const projectileColor = this.player.characterClass === "mago" ? 0x9b79ff : this.player.characterClass === "guerreiro" ? 0xe18a63 : 0xd7c29a;
+    const arrowMat = new THREE.MeshStandardMaterial({ color: projectileColor, emissive: this.player.characterClass === "mago" ? 0x5636aa : 0x000000, emissiveIntensity: 0.45, metalness: 0.25, roughness: 0.5 });
+    const geometry = this.player.characterClass === "mago" ? new THREE.SphereGeometry(0.13, 8, 8) : new THREE.CylinderGeometry(0.025, 0.025, 0.62, 6);
+    const mesh = new THREE.Mesh(geometry, arrowMat);
     mesh.rotation.z = Math.PI / 2;
     mesh.position.copy(this.player.object.position).add(new THREE.Vector3(0, 1.05, 0)).addScaledVector(direction, 0.65);
     mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), direction);
@@ -244,7 +246,7 @@ export class GameplaySystem {
       mob.root.position.y = Math.abs(Math.sin(performance.now() * 0.004 + mob.root.position.x)) * 0.07;
       if (distance < 1.15 && mob.attackTimer <= 0) {
         mob.attackTimer = 1.15;
-        this.player.stats.hp = Math.max(0, this.player.stats.hp - Math.max(1, 7 - this.player.stats.armorDefense));
+        this.player.stats.hp = Math.max(0, this.player.stats.hp - Math.max(1, 7 - this.player.stats.armorDefense - this.player.stats.defense * 0.25 - (this.input.state.defending ? 3 : 0)));
         this.showMessage("Um monstro acertou você!");
       }
     }
