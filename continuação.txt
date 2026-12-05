@@ -92,7 +92,7 @@ Legenda:
 - [ ] Testar multiplayer com mais de um cliente.
 
 ### Testes e entrega
-- [ ] Instalar dependências e executar npm run build (ainda não executado nesta etapa).
+- [~] Configurado workflow de build/deploy do GitHub Pages; build será executado pelo GitHub Actions após o push.
 - [ ] Corrigir erros de TypeScript ou de build encontrados.
 - [ ] Executar o jogo no navegador e testar teclado, mouse, câmera e geração do mapa.
 - [ ] Testar joystick virtual e botões touch em um celular real.
@@ -156,3 +156,12 @@ Antes de continuar o desenvolvimento:
 - [ ] Build TypeScript/Vite e teste real ainda pendentes; não considerar a etapa validada em execução até esses testes.
 - [x] Revisado o teste geométrico: células caminháveis não bloqueiam o personagem; somente WALL/EMPTY e limites externos participam da colisão.
 
+
+
+## 9. Correção da publicação — página aparecendo sem estilo
+
+- [x] Identificado que o HTML estava sendo exibido sem o bundle de produção do Vite: a página mostrava a marcação como conteúdo simples, sem CSS e sem renderização Three.js.
+- [x] Adicionado vite.config.ts com base na raiz do domínio joprozim.github.io.
+- [x] Adicionado workflow .github/workflows/pages.yml para instalar dependências, executar npm run build e publicar a pasta dist no GitHub Pages.
+- [ ] Confirmar que GitHub Pages está configurado para usar GitHub Actions em Settings > Pages.
+- [ ] Aguardar o workflow executar com sucesso e validar o jogo publicado no navegador.
