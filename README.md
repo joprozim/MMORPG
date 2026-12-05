@@ -411,6 +411,28 @@ O roteiro é uma referência de planejamento e não uma promessa de entrega em u
 - Desenvolver áreas temáticas.
 - Adicionar personagens não jogáveis e diálogos.
 - Ampliar as atividades do comerciante.
+
+#### Expansão de regiões e atividades planejadas
+As próximas expansões de conteúdo estão em planejamento e não fazem parte da versão jogável até serem implementadas e testadas.
+
+**Regiões propostas**
+- Cripta Antiga — relíquias e mecanismos secretos.
+- Minas Abandonadas — mineração e exploração de túneis.
+- Floresta Corrompida — coleta e investigação da origem da corrupção.
+- Ruínas Celestes — desafios de exploração e monumentos antigos.
+- Fortaleza do Guardião — expedição final e desafios avançados.
+
+**Atividades propostas**
+- Escoltar caravanas e resgatar personagens.
+- Resolver enigmas e mecanismos ambientais.
+- Entregar encomendas entre NPCs.
+- Descobrir mapas, esconderijos e tesouros.
+- Colecionar relíquias e mascotes.
+- Desenvolver reputação com NPCs e facções.
+- Desenvolver uma cidade central com ferreiro, alquimista e cartógrafo.
+- Adicionar missões semanais e eventos de temporada.
+
+
 ### 16.3 Personagem e progressão
 - Expandir as árvores de habilidades.
 - Criar mais equipamentos.
