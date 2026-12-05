@@ -27,6 +27,10 @@ export class Player {
   this.leftArm.rotation.x=THREE.MathUtils.lerp(this.leftArm.rotation.x,-swing*.48-.12,blend);this.rightArm.rotation.x=THREE.MathUtils.lerp(this.rightArm.rotation.x,swing*.22-.18,blend);
   this.torso.rotation.x=THREE.MathUtils.lerp(this.torso.rotation.x,moving?-.07:0,blend);this.torso.rotation.z=THREE.MathUtils.lerp(this.torso.rotation.z,moving?Math.sin(this.gait*.5)*.035:0,blend);
   this.object.position.y=THREE.MathUtils.lerp(this.object.position.y,moving?Math.abs(Math.sin(this.gait*2))*.035:0,blend);this.head.rotation.x=THREE.MathUtils.lerp(this.head.rotation.x,moving?Math.sin(this.gait)*.025:0,blend);
-  const dx=mouseWorld.x-this.object.position.x,dz=mouseWorld.z-this.object.position.z;if(dx*dx+dz*dz>.01)this.object.rotation.y=THREE.MathUtils.lerp(this.object.rotation.y,Math.atan2(dx,dz),Math.min(1,dt*12));
+  let faceX=0,faceZ=0;
+  if(this.input.state.aiming){faceX=this.input.state.aimDirection.x;faceZ=this.input.state.aimDirection.z;}
+  else if(moving){faceX=moveX;faceZ=-moveZ;}
+  else if(this.input.state.hasMouseInput){faceX=mouseWorld.x-this.object.position.x;faceZ=mouseWorld.z-this.object.position.z;}
+  if(faceX*faceX+faceZ*faceZ>.01)this.object.rotation.y=THREE.MathUtils.lerp(this.object.rotation.y,Math.atan2(faceX,faceZ),Math.min(1,dt*14));
  }
 }
