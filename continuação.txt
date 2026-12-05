@@ -352,3 +352,14 @@ Observação: esta seção registra o planejamento original. Os itens de progres
 - [ ] Planejar geração/transição entre regiões e persistência da expedição antes de ampliar o número de mapas.
 - [ ] Implementar em etapas pequenas, preservando o mapa, combate, controles e progressão existentes.
 - [ ] Atualizar README e este arquivo após cada etapa real; só marcar como concluído depois de build e teste de gameplay.
+
+
+## Menu principal — reforma visual e navegação
+- [x] Substituído o menu compacto por uma tela de entrada com identidade visual de fantasia, hierarquia de conteúdo e layout responsivo.
+- [x] Criadas áreas visuais para marca, chamada principal, início de expedição e destaques de exploração, evolução e conquistas.
+- [x] Adicionados atalhos funcionais para criação/seleção do personagem, Jornada do Aventureiro e configurações.
+- [x] Adicionada tela Sobre com informações reais do estado do projeto e aviso de acesso antecipado.
+- [x] Mantidos os IDs dos controles existentes de iniciar e configurações para preservar integrações anteriores.
+- [ ] Executar build e verificar GitHub Actions após a reforma.
+- [ ] Testar navegação do menu, abertura/fechamento de painéis e responsividade em celular.
+- [ ] Ajustar o menu após observar a versão publicada em aparelho real.
