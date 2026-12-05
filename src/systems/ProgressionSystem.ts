@@ -31,7 +31,7 @@ export class ProgressionSystem {
   private previousDash = false;
   private kills = 0;
   private bossDown = false;
-  private lastDifficultyLevel = 1;
+  private appliedDifficulty = 1;
   private items: Item[] = [
     { name: "Arco de Aprendiz", slot: "bow", power: 30, desc: "Dano básico: 30" },
     { name: "Túnica do Viajante", slot: "armor", power: 0, desc: "Proteção básica" }
@@ -125,6 +125,7 @@ export class ProgressionSystem {
 
   update(dt: number) {
     this.cooldown = this.cooldown.map(x => Math.max(0, x - dt));
+    this.applyDifficulty();
     this.dodgeCooldown = Math.max(0, this.dodgeCooldown - dt);
     const dash = this.input.state.dashPressed;
     if (dash && !this.previousDash && this.dodgeCooldown <= 0) this.startDodge();
@@ -143,11 +144,27 @@ export class ProgressionSystem {
     if (this.dodgeFill) this.dodgeFill.style.width = (100 * (1 - this.dodgeCooldown / 1.15)).toFixed(0) + "%";
   }
 
+  private applyDifficulty() {
+    const target = this.difficulty();
+    if (target <= this.appliedDifficulty + .005) return;
+    const factor = target / this.appliedDifficulty;
+    for (const e of this.enemies) {
+      if (!e.alive) continue;
+      e.max = Math.round(e.max * factor);
+      e.hp = Math.min(e.max, e.hp * factor);
+      e.speed *= 1 + (factor - 1) * .35;
+      e.damage *= factor;
+      this.bar(e);
+    }
+    this.appliedDifficulty = target;
+  }
+
   private startDodge() {
     const move = new THREE.Vector3(this.input.state.moveX, 0, -this.input.state.moveZ);
     if (move.lengthSq() < .04) move.set(Math.sin(this.player.object.rotation.y), 0, Math.cos(this.player.object.rotation.y));
     this.dodgeDirection.copy(move.normalize());
     this.dodgeTime = .22; this.dodgeCooldown = 1.15; this.player.isInvulnerable = true;
+    this.addRing(this.player.object.position, 1.05, 0x7bdcff, .22);
   }
 
   private updateDodge(dt: number) {
@@ -155,7 +172,7 @@ export class ProgressionSystem {
     this.dodgeTime = Math.max(0, this.dodgeTime - dt);
     this.collision.move(this.player.object.position, this.dodgeDirection.x * 13 * dt, this.dodgeDirection.z * 13 * dt);
     this.player.isInvulnerable = this.dodgeTime > 0;
-    if (this.dodgeTime > 0) this.addRing(this.player.object.position, 1.05, 0x7bdcff, .18);
+
   }
 
   private damagePlayer(base: number, message: string) {
