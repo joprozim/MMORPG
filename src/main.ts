@@ -7,19 +7,21 @@ import { ChunkBuilder } from "./world/ChunkBuilder";
 import { Player } from "./entities/Player";
 import { GameplaySystem } from "./systems/GameplaySystem";
 import { ProgressionSystem } from "./systems/ProgressionSystem";
+import { DungeonGateSystem } from "./systems/DungeonGateSystem";
 
 const canvas = document.querySelector<HTMLCanvasElement>("#app");
 if (!canvas) throw new Error("Canvas #app não encontrado.");
 const engine = new GameEngine(canvas);
 const ground = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
 engine.input = new InputManager(canvas, engine.camera, ground);
-const dungeon = new DungeonGenerator().generate({ width: 46, height: 46, roomCount: 10 });
+const dungeon = new DungeonGenerator().generate({ width: 72, height: 72, roomCount: 16 });
 new ChunkBuilder(engine.scene).build(dungeon, 1);
 const player = new Player(engine.input, dungeon, 1);
 engine.scene.add(player.object);
 player.setPosition(dungeon.spawn.x - dungeon.width / 2, dungeon.spawn.z - dungeon.height / 2);
 const gameplay = new GameplaySystem(engine.scene, engine.input, player, dungeon);
 const progression = new ProgressionSystem(engine.scene, engine.input, player, dungeon);
+const gateSystem = new DungeonGateSystem(engine.scene, engine.input, player, dungeon);
 const healthFill = document.querySelector<HTMLDivElement>("#health-fill");
 const healthLabel = document.querySelector<HTMLDivElement>("#health-label");
 const cameraOffset = new THREE.Vector3(10.5, 13.5, 10.5);
@@ -30,6 +32,7 @@ engine.updatables.push({
     player.update(dt);
     gameplay.update(dt);
     progression.update(dt);
+    gateSystem.update(dt);
     if (engine.input.state.wheelDelta) {
       cameraOffset.y = THREE.MathUtils.clamp(cameraOffset.y + Math.sign(engine.input.state.wheelDelta) * 0.9, 8, 22);
       cameraOffset.x = THREE.MathUtils.clamp(cameraOffset.x + Math.sign(engine.input.state.wheelDelta) * 0.75, 7, 17);
