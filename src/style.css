@@ -37,3 +37,5 @@ body{font-family:Inter,system-ui,Arial,sans-serif;color:#f5f7f8;overscroll-behav
 #game-message{top:22%;width:max-content;max-width:82vw;font-size:12px}
 }
 @media (max-height:430px) and (pointer:coarse){.stick{width:104px;height:104px;bottom:10px}.stick-knob{width:44px;height:44px}.touch-actions{transform:scale(.86);transform-origin:bottom right;bottom:8px}#hud{transform:scale(.88);transform-origin:top left}}
+
+.touch-button.attack.aiming{background:linear-gradient(145deg,#e2b85d,#a66b24);box-shadow:0 0 0 5px #ffdc7755,0 0 24px #ffcf5c99;transform:scale(1.06)}
