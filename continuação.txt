@@ -1,0 +1,130 @@
+# CONTINUAÇÃO — HISTÓRICO DO MMORPG
+
+Repositório: https://github.com/joprozim/MMORPG
+Branch trabalhada: main
+Arquivo de acompanhamento: continuação.txt
+Objetivo: este arquivo serve como histórico de continuidade. Quando o usuário disser "leia o histórico" ou "leia a continuação", abrir este arquivo no GitHub e seguir os estados registrados aqui.
+
+Legenda:
+- [x] FEITO: arquivo ou etapa já foi criada no repositório.
+- [ ] NÃO FEITO: ainda precisa ser implementado.
+- [~] PARCIAL: existe uma base, mas falta completar ou validar.
+
+## 1. O que já foi feito no repositório
+
+- [x] Criado o package.json com scripts do Vite, TypeScript e dependência Three.js.
+- [x] Criado index.html com o canvas do jogo, elementos iniciais da HUD e entrada do Vite.
+- [x] Criado tsconfig.json com configuração TypeScript estrita.
+- [x] Criado src/style.css com estilos iniciais do jogo e da HUD.
+- [x] Criado src/core/EventBus.ts para comunicação por eventos.
+- [x] Criado src/core/InputManager.ts com controles de teclado (WASD/setas), mira pelo mouse e suporte inicial ao zoom pela roda.
+- [x] Criado src/core/GameEngine.ts com inicialização do Three.js, cena, renderizador, câmera, iluminação, loop de animação e redimensionamento.
+- [x] Criado src/world/DungeonGenerator.ts para gerar salas, corredores, paredes e posições de elementos do mapa.
+- [x] Criado src/world/ChunkBuilder.ts para montar visualmente o piso, paredes e marcadores do cenário.
+- [x] Criado src/entities/Player.ts com personagem 3D simples, movimentação básica, orientação pela mira e animação leve ao andar.
+- [x] Criado src/main.ts para iniciar o jogo, gerar o mapa, criar o jogador, atualizar a câmera e mostrar a vida na HUD.
+- [x] O loop principal chama a atualização dos controles.
+- [x] Atualizado README.md com instruções de instalação, execução e controles.
+
+## 2. Estado real do jogo neste momento
+
+- [x] Existe uma estrutura inicial de projeto Three.js + TypeScript + Vite.
+- [x] Existe uma cena 3D inicial.
+- [x] Existe geração procedural básica de masmorra.
+- [x] Existe um personagem controlável com movimentação básica.
+- [x] Existe câmera que acompanha o personagem e zoom.
+- [x] Existe uma HUD inicial com indicador de vida.
+- [ ] Ainda NÃO é um MMORPG completo.
+- [ ] Ainda NÃO há multiplayer funcional.
+- [ ] Ainda NÃO há combate funcional.
+- [ ] Ainda NÃO há inimigos com inteligência artificial funcional.
+- [ ] Ainda NÃO há sistema completo de inventário, itens, equipamentos ou salvamento.
+- [ ] Ainda NÃO foi confirmado um build ou teste de execução do projeto. Não afirmar que o jogo foi testado até realizar essa validação.
+
+## 3. O que falta fazer
+
+### Mundo e movimentação
+- [ ] Implementar colisão do jogador com paredes e obstáculos.
+- [ ] Impedir que o jogador atravesse paredes ou saia dos limites jogáveis.
+- [ ] Implementar transições entre áreas, salas e masmorras.
+- [ ] Criar o mundo central/hub (HubWorld.ts).
+- [ ] Melhorar geração procedural e variedade dos mapas.
+- [ ] Adicionar controles para dispositivos móveis, se necessário.
+
+### Entidades e combate
+- [ ] Criar Enemy.ts com inimigos que se movimentam e perseguem o jogador.
+- [ ] Criar CombatSystem.ts com dano, alcance, recarga e regras de combate.
+- [ ] Criar Projectile.ts para ataques à distância.
+- [ ] Criar Boss.ts com comportamento e fases de chefe.
+- [ ] Criar efeitos visuais e feedback de dano.
+- [ ] Criar RemotePlayer.ts para representar outros jogadores conectados.
+
+### Itens e progressão
+- [ ] Criar LootDrop.ts para itens derrubados pelos inimigos.
+- [ ] Criar LootSystem.ts para coleta e distribuição de recompensas.
+- [ ] Criar catálogo de itens em src/data/items.ts.
+- [ ] Criar catálogo de inimigos em src/data/enemies.ts.
+- [ ] Criar catálogo de habilidades em src/data/skills.ts.
+- [ ] Criar ProgressionSystem.ts com experiência, níveis e atributos.
+- [ ] Implementar inventário e equipamentos.
+- [ ] Implementar habilidades do jogador.
+
+### Interface, áudio e salvamento
+- [ ] Criar HudController.ts para organizar e atualizar a interface.
+- [ ] Criar InventoryModal.ts para a janela de inventário.
+- [ ] Criar FloatingText.ts para textos flutuantes de dano, cura e recompensas.
+- [ ] Criar ChatBox.ts para o chat do jogo.
+- [ ] Criar AudioSynth.ts para efeitos sonoros e áudio.
+- [ ] Criar SaveSystem.ts para salvar e carregar o progresso.
+
+### Multiplayer e servidor
+- [ ] Criar NetworkClient.ts.
+- [ ] Definir e implementar comunicação cliente-servidor.
+- [ ] Implementar conexão e desconexão de jogadores.
+- [ ] Sincronizar posição, estado e ações dos jogadores.
+- [ ] Implementar servidor autoritativo e validações básicas.
+- [ ] Testar multiplayer com mais de um cliente.
+
+### Testes e entrega
+- [ ] Instalar dependências e executar npm run build.
+- [ ] Corrigir erros de TypeScript ou de build encontrados.
+- [ ] Executar o jogo no navegador e testar teclado, mouse, câmera e geração do mapa.
+- [ ] Testar colisões, combate, interface e salvamento conforme forem implementados.
+- [ ] Atualizar este arquivo sempre que uma tarefa mudar de estado.
+- [ ] Atualizar o README quando os comandos e sistemas do jogo evoluírem.
+
+## 4. Arquivos que já foram criados
+
+- [x] package.json
+- [x] index.html
+- [x] tsconfig.json
+- [x] src/style.css
+- [x] src/core/EventBus.ts
+- [x] src/core/InputManager.ts
+- [x] src/core/GameEngine.ts
+- [x] src/world/DungeonGenerator.ts
+- [x] src/world/ChunkBuilder.ts
+- [x] src/entities/Player.ts
+- [x] src/main.ts
+- [x] README.md
+
+## 5. Próximos passos recomendados
+
+1. Primeiro implementar colisão confiável entre jogador, paredes e limites do mapa.
+2. Depois criar inimigos básicos com movimentação e perseguição.
+3. Em seguida implementar combate e dano.
+4. Depois adicionar loot, inventário e progressão.
+5. Só então avançar para chefe, hub, salvamento e multiplayer.
+6. Fazer build e testes frequentes após cada etapa.
+
+## 6. Regra de continuidade
+
+Antes de continuar o desenvolvimento:
+1. Ler este arquivo inteiro no repositório joprozim/MMORPG, branch main.
+2. Conferir os arquivos atuais do repositório, pois o código pode ter mudado depois deste registro.
+3. Não recriar arquivos que já existem sem necessidade.
+4. Não marcar uma tarefa como FEITO só porque foi planejada ou descrita: marcar como FEITO somente depois de implementar e conferir.
+5. Se uma etapa estiver pela metade, usar PARCIAL.
+6. Ao terminar novas alterações, atualizar este arquivo com os novos arquivos criados e o estado real de cada tarefa.
+
+Última atualização: 2026-12-05.
