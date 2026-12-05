@@ -98,3 +98,11 @@ Não marcar build, deploy, colisão ou controles como validados sem executar os 
 - [ ] Testar no celular: flechas contra cada tipo de inimigo, habilidades, derrota/reinício e orientação.
 - [ ] Reforma da geração do mapa (salas com rotas alternativas e ramificações) ainda pendente; o mapa atual ainda pode parecer linear.
 - [ ] Câmera e visibilidade do personagem ainda precisam de validação visual em aparelho real.
+
+
+## Correção de colisão das flechas com paredes
+- [x] Adicionada verificação contínua do segmento percorrido pela flecha entre frames, usando a grade de colisão da masmorra.
+- [x] Flechas são removidas ao encontrar parede, célula vazia/fora do mapa ou portão bloqueado.
+- [x] A colisão com parede é processada antes da verificação de dano nos inimigos, impedindo acertar inimigos atrás de obstáculos.
+- [ ] Build do GitHub Actions desta correção ainda precisa concluir com sucesso.
+- [ ] Teste em jogo ainda necessário: disparar contra parede, contra inimigo sem obstáculo e contra inimigo atrás da parede.
