@@ -3,7 +3,9 @@ import type { InputManager } from "../core/InputManager";
 import { DungeonCollision } from "../world/DungeonCollision";
 import type { DungeonData } from "../world/DungeonGenerator";
 export class Player {
- readonly object=new THREE.Group();readonly stats={hp:100,hpMax:100,speed:6,level:1,xp:0,xpNext:100,gold:0,bowDamage:30,armorDefense:0};
+ characterClass:"guerreiro"|"arqueiro"|"mago"="arqueiro";
+ characterName="Aventureiro";
+ readonly object=new THREE.Group();readonly stats={hp:100,hpMax:100,speed:6,level:1,xp:0,xpNext:100,gold:0,bowDamage:30,armorDefense:0,strength:10,defense:5,intelligence:5};
  private collision:DungeonCollision;private gait=0;private leftLeg:THREE.Group;private rightLeg:THREE.Group;private leftArm:THREE.Group;private rightArm:THREE.Group;private torso:THREE.Group;private head:THREE.Group;
  constructor(private input:InputManager,dungeon:DungeonData,cellSize=1){
   this.collision=new DungeonCollision(dungeon,cellSize);
