@@ -63,7 +63,7 @@ export class ProgressionSystem {
  private bar(e:Enemy){const r=Math.max(.01,e.hp/e.max);e.bar.scale.x=r;e.bar.position.x=-.4*(1-r);}
  private updateEnemies(dt:number){
   for(const e of this.enemies){if(!e.alive)continue;e.cool-=dt;const d=this.player.object.position.clone().sub(e.root.position);d.y=0;const dist=d.length();if(dist>1.25)this.collision.move(e.root.position,d.normalize().x*e.speed*dt,d.normalize().z*e.speed*dt);e.root.position.y=(e.kind==="bat"?.55:0)+Math.abs(Math.sin(performance.now()*.005+e.root.position.x))*.07;if(e.kind==="boss"&&e.hp<e.max*.5)e.speed=2;
-   if(dist<(e.kind==="boss"?2:1.25)&&e.cool<=0){e.cool=e.kind==="boss"?1.3:1.5;this.player.stats.hp=Math.max(0,this.player.stats.hp-Math.max(1,e.damage-this.player.stats.armorDefense));this.say(e.kind==="boss"?"O Guardião lançou um golpe pesado!":"Uma criatura acertou você!");}
+   if(dist<(e.kind==="boss"?2:1.25)&&e.cool<=0){e.cool=e.kind==="boss"?1.3:1.5;this.player.stats.hp=Math.max(0,this.player.stats.hp-Math.max(1,e.damage-this.player.stats.armorDefense-this.player.stats.defense*.25-(this.input.state.defending?e.damage*.55:0)));this.say(e.kind==="boss"?"O Guardião lançou um golpe pesado!":"Uma criatura acertou você!");}
   }
  }
  private kill(e:Enemy){if(!e.alive)return;e.alive=false;this.scene.remove(e.root);this.kills++;this.player.stats.xp+=e.kind==="boss"?250:e.kind==="golem"?50:30;
