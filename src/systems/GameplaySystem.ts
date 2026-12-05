@@ -42,7 +42,8 @@ export class GameplaySystem {
     private scene: THREE.Scene,
     private input: InputManager,
     private player: Player,
-    private dungeon: DungeonData
+    private dungeon: DungeonData,
+    private hitSpecialEnemy: (position: THREE.Vector3, damage: number) => boolean = () => false
   ) {
     this.collision = new DungeonCollision(dungeon, 1);
     this.aimLine = new THREE.Line(
@@ -188,15 +189,19 @@ export class GameplaySystem {
       let hit = false;
       for (const mob of this.mobs) {
         if (!mob.alive) continue;
-        if (arrow.mesh.position.distanceTo(mob.root.position.clone().add(new THREE.Vector3(0, 0.45, 0))) < 0.62) {
+        const dx = arrow.mesh.position.x - mob.root.position.x;
+        const dz = arrow.mesh.position.z - mob.root.position.z;
+        if (dx * dx + dz * dz < 0.72 * 0.72 && Math.abs(arrow.mesh.position.y - (mob.root.position.y + 0.45)) < 1.15) {
           mob.hp -= arrow.damage;
-          mob.hpFill.scale.x = Math.max(0.01, mob.hp / mob.maxHp);
-          mob.hpFill.position.x = -0.43 * (1 - mob.hp / mob.maxHp);
+          const ratio = Math.max(0.01, mob.hp / mob.maxHp);
+          mob.hpFill.scale.x = ratio;
+          mob.hpFill.position.x = -0.43 * (1 - ratio);
           hit = true;
           if (mob.hp <= 0) this.killMob(mob);
           break;
         }
       }
+      if (!hit) hit = this.hitSpecialEnemy(arrow.mesh.position, arrow.damage);
       if (hit || arrow.life <= 0) {
         this.scene.remove(arrow.mesh);
         arrow.mesh.geometry.dispose();
