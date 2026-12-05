@@ -598,3 +598,173 @@ O projeto é desenvolvido de forma incremental. A documentação acompanha a imp
 - [Abrir o jogo](https://joprozim.github.io/MMORPG/)
 - [Código-fonte](https://github.com/joprozim/MMORPG)
 - [Issues](https://github.com/joprozim/MMORPG/issues)
+- [Pull requests](https://github.com/joprozim/MMORPG/pulls)
+- [Execuções do GitHub Actions](https://github.com/joprozim/MMORPG/actions)
+- [Three.js](https://threejs.org/)
+- [Vite](https://vite.dev/)
+- [TypeScript](https://www.typescriptlang.org/)
+
+---
+
+## 24. Glossário técnico
+
+Esta seção apresenta conceitos utilizados na implementação e serve como referência para manutenção e revisão de código.
+
+### Cena 3D
+Reúne os objetos visuais renderizados pelo Three.js.
+
+### Renderizador
+Converte a cena e a câmera em imagem para a tela.
+
+### Câmera
+Define o enquadramento em perspectiva e acompanha o jogador.
+
+### Delta de tempo
+Representa o intervalo entre atualizações e orienta movimento e animações.
+
+### Entrada
+Armazena estados de teclado, mouse e toque para os sistemas de jogo.
+
+### Joystick
+Converte o deslocamento do dedo em direção de movimento.
+
+### Mira
+Define o vetor utilizado para direcionar os projéteis.
+
+### Projétil
+Objeto temporário com direção, velocidade, dano e tempo de vida.
+
+### Colisão
+Impede movimento através de células bloqueadas e verifica trajetórias de disparo.
+
+### Grade
+Representação lógica de salas, corredores, paredes e pontos de interesse.
+
+### Sala procedural
+Área posicionada pelo gerador dentro dos limites do mapa.
+
+### Corredor
+Trecho que conecta salas e permite navegar pela masmorra.
+
+### Chave
+Objeto coletável necessário para liberar o portão principal.
+
+### Portão
+Obstáculo de progressão que muda de estado após a interação válida.
+
+### Passagem secreta
+Acesso escondido revelado pela interação do jogador.
+
+### Comerciante
+Personagem de exploração que disponibiliza a compra de poções.
+
+### Portal
+Ponto de transporte entre alas da masmorra.
+
+### Evento
+Objeto temporário que concede recompensa quando coletado.
+
+### Minimapa
+Representação em Canvas da grade e da posição do jogador.
+
+### Slime
+Inimigo comum com perseguição e movimento errante.
+
+### Morcego
+Inimigo especial com deslocamento aéreo e ataque de mergulho.
+
+### Golem
+Inimigo especial resistente que prepara golpes de área.
+
+### Guardião
+Chefe que alterna impacto, investida e golpe frontal.
+
+### Telegráfico de ataque
+Aviso visual que antecipa a região ou direção de um ataque.
+
+### Esquiva
+Movimento rápido com janela curta de invulnerabilidade e recarga.
+
+### Bloqueio
+Estado defensivo que reduz o dano recebido.
+
+### Experiência
+Recurso acumulado para avançar de nível.
+
+### Nível
+Indicador da evolução do personagem e dos requisitos de progressão.
+
+### Atributos
+Valores de força, defesa, velocidade e inteligência.
+
+### Equipamento
+Itens de arco e armadura que alteram parâmetros do personagem.
+
+### HUD
+Conjunto de indicadores visíveis durante a sessão.
+
+### Tutorial
+Apresentação inicial das ações fundamentais do jogo.
+
+### Pixel ratio
+Parâmetro que influencia a resolução interna do renderizador.
+
+### WebGL
+Tecnologia gráfica utilizada pelo navegador para renderização 3D.
+
+### Vite
+Ferramenta de desenvolvimento e empacotamento da aplicação.
+
+### TypeScript
+Linguagem utilizada para implementar a lógica com tipagem estática.
+
+### Build
+Processo que verifica e gera os arquivos de produção.
+
+### GitHub Actions
+Serviço que executa automaticamente o pipeline de compilação e deploy.
+
+### GitHub Pages
+Serviço que hospeda os arquivos compilados do jogo.
+
+### Continuidade
+Registro das decisões, tarefas concluídas e validações pendentes.
+
+---
+
+## 25. Checklist de manutenção
+
+- [ ] Preservar os identificadores HTML utilizados pelos módulos TypeScript.
+- [ ] Verificar os controles de toque após qualquer alteração de CSS.
+- [ ] Manter a proporção correta da câmera após redimensionar o canvas.
+- [ ] Limpar estados de entrada quando a janela perder o foco.
+- [ ] Refletir mudanças na grade lógica no minimapa.
+- [ ] Remover objetos temporários e liberar recursos gráficos associados.
+- [ ] Revisar valores de combate após alterações de progressão.
+- [ ] Testar uma sessão completa desde o menu até o chefe.
+- [ ] Não declarar suporte multiplayer sem infraestrutura correspondente.
+- [ ] Identificar recursos futuros como planejamento, não como entrega existente.
+- [ ] Confirmar build e deploy separadamente.
+- [ ] Testar a versão hospedada após a publicação.
+- [ ] Manter os comandos alinhados aos scripts do package.json.
+- [ ] Evitar inserir credenciais ou tokens no repositório.
+- [ ] Atualizar o arquivo de continuidade após mudanças importantes.
+- [ ] Verificar o funcionamento em telas pequenas e grandes.
+- [ ] Medir desempenho em aparelhos reais antes de divulgar FPS.
+- [ ] Revisar o tempo de preparação dos ataques especiais.
+- [ ] Confirmar que a esquiva respeita a colisão do cenário.
+- [ ] Verificar que o bloqueio é liberado ao soltar o controle.
+- [ ] Conferir a atualização das barras de vida após dano.
+- [ ] Validar as recompensas e o estado de coleta.
+- [ ] Conferir se o inventário reflete o item equipado.
+- [ ] Testar a compra do comerciante com saldo suficiente e insuficiente.
+- [ ] Verificar o estado do portão antes e depois da chave.
+- [ ] Confirmar que o portal termina em uma posição navegável.
+- [ ] Revisar legibilidade do minimapa e dos objetivos.
+- [ ] Testar o tutorial após limpar os dados locais.
+- [ ] Conferir o comportamento das configurações após recarregar a página.
+- [ ] Evitar criar geometrias desnecessárias em cada quadro.
+
+---
+
+_Documentação técnica do MMORPG — Dungeon. O conteúdo deve ser revisado sempre que os recursos, controles, comandos ou arquitetura do projeto forem alterados._
