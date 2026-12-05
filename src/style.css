@@ -49,3 +49,6 @@ body{font-family:Inter,system-ui,Arial,sans-serif;color:#f5f7f8;overscroll-behav
 .inventory-item button:disabled{opacity:.55;background:#31533f}
 .quest-objective{font-size:10px;color:#a9d8ff;margin-top:7px;text-shadow:0 2px 5px #000}
 .skill{font-size:8px}
+
+.gate-objective{font-size:10px;color:#8fe9ff;margin-top:6px;max-width:245px;line-height:1.4;text-shadow:0 2px 6px #000}
+@media (pointer:coarse),(max-width:700px){.gate-objective{font-size:9px;max-width:180px}}
