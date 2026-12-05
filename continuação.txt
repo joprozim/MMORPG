@@ -190,3 +190,17 @@ Observação: esta lista consolida as prioridades solicitadas. Recursos já exis
 - [ ] Otimizar o jogo para celulares mais fracos.
 
 Observação: estas são novas ideias adicionadas ao planejamento. Permanecem como tarefas pendentes; nenhuma delas deve ser marcada como implementada sem alteração real no jogo e validação correspondente.
+
+
+## Implementação — primeira etapa de mundo e exploração
+- [x] Geração de rotas alternativas conectando salas por caminhos extras, sem criar atalhos que contornem o portão principal.
+- [x] Geração de uma sala secreta com entrada bloqueada, que pode ser aberta ao interagir.
+- [x] Adicionado comerciante visual na sala inicial.
+- [x] Adicionada loja funcional: comprar e usar uma poção por 25 moedas, recuperando até 45 HP.
+- [x] Adicionados dois portais interativos em alas anteriores ao portão, permitindo viagem rápida entre elas.
+- [x] Adicionado evento temporizado de suprimentos: aparece em uma sala e concede 35 moedas ao jogador que o alcançar.
+- [~] NPCs: primeira implementação com um comerciante; ainda faltam outros personagens e diálogos.
+- [~] Lojas: primeira loja funcional; ainda faltam variedade de produtos, venda de itens e economia completa.
+- [ ] Cidades e vilas exploráveis ainda não implementadas.
+- [ ] Dungeons com temas diferentes ainda não implementadas.
+- [ ] Build e testes de jogo/celular desta etapa precisam ser concluídos antes de considerar a etapa validada.
