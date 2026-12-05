@@ -49,8 +49,8 @@ Legenda:
 ## 3. O que falta fazer
 
 ### Mundo e movimentação
-- [ ] Implementar colisão do jogador com paredes e obstáculos.
-- [ ] Impedir que o jogador atravesse paredes ou saia dos limites jogáveis.
+- [x] Implementar colisão circular do jogador com paredes e células vazias do mapa, com deslizamento nos cantos.
+- [x] Impedir que o jogador atravesse paredes ou saia dos limites jogáveis, usando passos curtos de colisão.
 - [ ] Implementar transições entre áreas, salas e masmorras.
 - [ ] Criar o mundo central/hub (HubWorld.ts).
 - [ ] Melhorar geração procedural e variedade dos mapas.
@@ -92,11 +92,11 @@ Legenda:
 - [ ] Testar multiplayer com mais de um cliente.
 
 ### Testes e entrega
-- [ ] Instalar dependências e executar npm run build.
+- [ ] Instalar dependências e executar npm run build (ainda não executado nesta etapa).
 - [ ] Corrigir erros de TypeScript ou de build encontrados.
 - [ ] Executar o jogo no navegador e testar teclado, mouse, câmera e geração do mapa.
 - [ ] Testar joystick virtual e botões touch em um celular real.
-- [ ] Testar colisões, combate, interface e salvamento conforme forem implementados.
+- [~] Colisão implementada no código; ainda falta validar visualmente/em execução e testar em diferentes dispositivos.
 - [ ] Atualizar este arquivo sempre que uma tarefa mudar de estado.
 - [ ] Atualizar o README quando os comandos e sistemas do jogo evoluírem.
 
@@ -143,3 +143,14 @@ Antes de continuar o desenvolvimento:
 - [ ] Não foi executado build nem teste em aparelho real nesta etapa.
 
 Última atualização: 2026-12-05.
+
+
+## 8. Implementação — colisão e movimentação
+
+- [x] Criado src/world/DungeonCollision.ts para verificar o espaço ocupado pelo jogador no mapa.
+- [x] Células WALL e EMPTY bloqueiam o jogador; salas, corredores e marcadores continuam caminháveis.
+- [x] Colisão circular com raio de 0,28 unidade, evitando que o personagem encoste o centro na parede.
+- [x] Movimento subdividido em passos curtos e resolução separada dos eixos X/Z para reduzir atravessamento e permitir deslizar ao longo das paredes.
+- [x] Velocidade diagonal normalizada e deslocamento limitado pelo delta de tempo.
+- [x] Player recebe os dados da masmorra e usa o sistema de colisão.
+- [ ] Build TypeScript/Vite e teste real ainda pendentes; não considerar a etapa validada em execução até esses testes.
