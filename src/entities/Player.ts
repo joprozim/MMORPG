@@ -5,7 +5,7 @@ import type { DungeonData } from "../world/DungeonGenerator";
 
 export class Player {
   readonly object = new THREE.Group();
-  readonly stats = { hp: 100, hpMax: 100, speed: 6, level: 1, xp: 0, xpNext: 100, gold: 0 };
+  readonly stats = { hp: 100, hpMax: 100, speed: 6, level: 1, xp: 0, xpNext: 100, gold: 0, bowDamage: 30, armorDefense: 0 };
   private time = 0;
   private collision: DungeonCollision;
   private leftBoot: THREE.Mesh;
