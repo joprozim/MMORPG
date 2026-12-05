@@ -2,74 +2,31 @@ import * as THREE from "three";
 import type { InputManager } from "../core/InputManager";
 import { DungeonCollision } from "../world/DungeonCollision";
 import type { DungeonData } from "../world/DungeonGenerator";
-
 export class Player {
-  readonly object = new THREE.Group();
-  readonly stats = { hp: 100, hpMax: 100, speed: 6, level: 1, xp: 0, xpNext: 100, gold: 0, bowDamage: 30, armorDefense: 0 };
-  private time = 0;
-  private collision: DungeonCollision;
-  private leftBoot: THREE.Mesh;
-  private rightBoot: THREE.Mesh;
-  private bow: THREE.Group;
-
-  constructor(private input: InputManager, dungeon: DungeonData, cellSize = 1) {
-    this.collision = new DungeonCollision(dungeon, cellSize);
-    const armor = new THREE.MeshStandardMaterial({ color: 0x315d78, roughness: 0.58, metalness: 0.18 });
-    const armorLight = new THREE.MeshStandardMaterial({ color: 0x5791aa, roughness: 0.5, metalness: 0.22 });
-    const skin = new THREE.MeshStandardMaterial({ color: 0xd2a982, roughness: 0.82 });
-    const dark = new THREE.MeshStandardMaterial({ color: 0x202a35, roughness: 0.86 });
-    const wood = new THREE.MeshStandardMaterial({ color: 0x98602e, roughness: 0.68 });
-    const string = new THREE.MeshStandardMaterial({ color: 0xd9d0b8, roughness: 0.7 });
-    const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.27, 0.55, 4, 8), armor);
-    body.position.y = 0.78; body.castShadow = true;
-    const head = new THREE.Mesh(new THREE.SphereGeometry(0.22, 12, 10), skin);
-    head.position.y = 1.36; head.castShadow = true;
-    const hood = new THREE.Mesh(new THREE.SphereGeometry(0.235, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.58), dark);
-    hood.position.y = 1.42; hood.castShadow = true;
-    const shoulders = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.2, 0.38), armorLight);
-    shoulders.position.y = 1.08; shoulders.castShadow = true;
-    const belt = new THREE.Mesh(new THREE.BoxGeometry(0.53, 0.12, 0.4), dark); belt.position.y = 0.55;
-    this.leftBoot = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.24, 0.3), dark);
-    this.leftBoot.position.set(-0.14, 0.12, 0.04);
-    this.rightBoot = this.leftBoot.clone(); this.rightBoot.position.x = 0.14;
-
-    this.bow = new THREE.Group();
-    const arc = new THREE.Mesh(new THREE.TorusGeometry(0.31, 0.035, 6, 18, Math.PI * 1.15), wood);
-    arc.rotation.z = -Math.PI * 0.58;
-    const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.57, 5), string);
-    cord.position.x = 0.02;
-    this.bow.add(arc, cord);
-    this.bow.position.set(0.39, 0.88, 0.12);
-    this.bow.rotation.y = -0.18;
-    this.bow.traverse(child => { if (child instanceof THREE.Mesh) child.castShadow = true; });
-    this.object.add(body, head, hood, shoulders, belt, this.leftBoot, this.rightBoot, this.bow);
-  }
-
-  setPosition(x: number, z: number) { this.object.position.set(x, 0, z); }
-
-  update(dt: number) {
-    const { moveX, moveZ, mouseWorld } = this.input.state;
-    const length = Math.hypot(moveX, moveZ);
-    if (length > 0.001) {
-      const distance = this.stats.speed * Math.min(dt, 0.05);
-      const deltaX = (moveX / Math.max(1, length)) * distance;
-      const deltaZ = -(moveZ / Math.max(1, length)) * distance;
-      this.collision.move(this.object.position, deltaX, deltaZ);
-      this.time += dt * 10;
-      this.object.position.y = Math.abs(Math.sin(this.time)) * 0.045;
-      this.leftBoot.rotation.x = Math.sin(this.time) * 0.48;
-      this.rightBoot.rotation.x = -Math.sin(this.time) * 0.48;
-      this.bow.rotation.x = Math.sin(this.time) * 0.08;
-    } else {
-      this.object.position.y = THREE.MathUtils.lerp(this.object.position.y, 0, Math.min(1, dt * 12));
-      this.leftBoot.rotation.x = THREE.MathUtils.lerp(this.leftBoot.rotation.x, 0, dt * 10);
-      this.rightBoot.rotation.x = THREE.MathUtils.lerp(this.rightBoot.rotation.x, 0, dt * 10);
-      this.bow.rotation.x = THREE.MathUtils.lerp(this.bow.rotation.x, 0, dt * 8);
-    }
-    const dx = mouseWorld.x - this.object.position.x, dz = mouseWorld.z - this.object.position.z;
-    if (dx * dx + dz * dz > 0.01) {
-      const target = Math.atan2(dx, dz);
-      this.object.rotation.y = THREE.MathUtils.lerp(this.object.rotation.y, target, Math.min(1, dt * 12));
-    }
-  }
+ readonly object=new THREE.Group();readonly stats={hp:100,hpMax:100,speed:6,level:1,xp:0,xpNext:100,gold:0,bowDamage:30,armorDefense:0};
+ private collision:DungeonCollision;private gait=0;private leftLeg:THREE.Group;private rightLeg:THREE.Group;private leftArm:THREE.Group;private rightArm:THREE.Group;private torso:THREE.Group;private head:THREE.Group;
+ constructor(private input:InputManager,dungeon:DungeonData,cellSize=1){
+  this.collision=new DungeonCollision(dungeon,cellSize);
+  const armor=new THREE.MeshStandardMaterial({color:0x315d78,roughness:.58,metalness:.18}),trim=new THREE.MeshStandardMaterial({color:0x75b2c4,roughness:.48,metalness:.25}),dark=new THREE.MeshStandardMaterial({color:0x202a35,roughness:.86}),skin=new THREE.MeshStandardMaterial({color:0xd2a982,roughness:.82}),leather=new THREE.MeshStandardMaterial({color:0x80512f,roughness:.82}),metal=new THREE.MeshStandardMaterial({color:0xb4c2c9,metalness:.7,roughness:.32});
+  const part=(geo:THREE.BufferGeometry,mat:THREE.Material,y:number)=>{const m=new THREE.Mesh(geo,mat);m.position.y=y;m.castShadow=true;m.receiveShadow=true;return m;};
+  this.torso=new THREE.Group();this.torso.position.y=.72;this.torso.add(part(new THREE.CapsuleGeometry(.26,.48,4,8),armor,0),part(new THREE.BoxGeometry(.58,.28,.34),trim,.12),part(new THREE.BoxGeometry(.52,.12,.37),leather,-.22));
+  const buckle=part(new THREE.BoxGeometry(.1,.1,.04),metal,-.22);buckle.position.z=.2;this.torso.add(buckle);
+  this.head=new THREE.Group();this.head.position.y=.43;this.head.add(part(new THREE.SphereGeometry(.205,12,10),skin,0),part(new THREE.SphereGeometry(.225,12,9,0,Math.PI*2,0,Math.PI*.62),dark,.055));
+  const visor=part(new THREE.BoxGeometry(.28,.055,.08),dark,-.015);visor.position.z=.17;this.head.add(visor);this.torso.add(this.head);
+  const leg=(x:number)=>{const p=new THREE.Group();p.position.set(x,-.19,0);p.add(part(new THREE.BoxGeometry(.19,.42,.22),armor,-.2));const boot=part(new THREE.BoxGeometry(.21,.15,.31),dark,-.43);boot.position.z=.045;p.add(boot);this.object.add(p);return p;};
+  this.leftLeg=leg(-.14);this.rightLeg=leg(.14);
+  const arm=(x:number)=>{const p=new THREE.Group();p.position.set(x,.27,0);const upper=part(new THREE.CapsuleGeometry(.085,.28,3,6),armor,-.13);upper.rotation.z=x<0?-.12:.12;p.add(upper,part(new THREE.SphereGeometry(.095,8,8),dark,-.32));this.torso.add(p);return p;};
+  this.leftArm=arm(-.36);this.rightArm=arm(.36);
+  const bow=new THREE.Group(),wood=new THREE.MeshStandardMaterial({color:0x98602e,roughness:.68}),arc=new THREE.Mesh(new THREE.TorusGeometry(.3,.035,6,18,Math.PI*1.15),wood),cord=new THREE.Mesh(new THREE.CylinderGeometry(.008,.008,.56,5),new THREE.MeshStandardMaterial({color:0xe3d9c5}));
+  arc.rotation.z=-Math.PI*.58;cord.position.x=.02;bow.add(arc,cord);bow.position.set(.12,-.18,.2);this.rightArm.add(bow);this.object.add(this.torso);
+ }
+ setPosition(x:number,z:number){this.object.position.set(x,0,z);}
+ update(dt:number){const {moveX,moveZ,mouseWorld}=this.input.state,len=Math.hypot(moveX,moveZ),moving=len>.08;if(moving){const d=this.stats.speed*Math.min(dt,.05);this.collision.move(this.object.position,moveX/Math.max(1,len)*d,-moveZ/Math.max(1,len)*d);this.gait+=dt*13*Math.min(1,len);}
+  const swing=moving?Math.sin(this.gait):0,blend=Math.min(1,dt*(moving?15:11));
+  this.leftLeg.rotation.x=THREE.MathUtils.lerp(this.leftLeg.rotation.x,swing*.72,blend);this.rightLeg.rotation.x=THREE.MathUtils.lerp(this.rightLeg.rotation.x,-swing*.72,blend);
+  this.leftArm.rotation.x=THREE.MathUtils.lerp(this.leftArm.rotation.x,-swing*.48-.12,blend);this.rightArm.rotation.x=THREE.MathUtils.lerp(this.rightArm.rotation.x,swing*.22-.18,blend);
+  this.torso.rotation.x=THREE.MathUtils.lerp(this.torso.rotation.x,moving?-.07:0,blend);this.torso.rotation.z=THREE.MathUtils.lerp(this.torso.rotation.z,moving?Math.sin(this.gait*.5)*.035:0,blend);
+  this.object.position.y=THREE.MathUtils.lerp(this.object.position.y,moving?Math.abs(Math.sin(this.gait*2))*.035:0,blend);this.head.rotation.x=THREE.MathUtils.lerp(this.head.rotation.x,moving?Math.sin(this.gait)*.025:0,blend);
+  const dx=mouseWorld.x-this.object.position.x,dz=mouseWorld.z-this.object.position.z;if(dx*dx+dz*dz>.01)this.object.rotation.y=THREE.MathUtils.lerp(this.object.rotation.y,Math.atan2(dx,dz),Math.min(1,dt*12));
+ }
 }
