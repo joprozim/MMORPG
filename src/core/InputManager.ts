@@ -5,6 +5,7 @@ export type InputState = {
   mouseDownLeft: boolean; mouseDownRight: boolean; wheelDelta: number;
   dashPressed: boolean; ability1: boolean; ability2: boolean; ability3: boolean;
   interactPressed: boolean; inventoryPressed: boolean;
+  aiming: boolean; attackReleased: boolean; aimDirection: THREE.Vector3;
 };
 
 export class InputManager {
@@ -12,13 +13,17 @@ export class InputManager {
     moveX: 0, moveZ: 0, mouseWorld: new THREE.Vector3(),
     mouseDownLeft: false, mouseDownRight: false, wheelDelta: 0,
     dashPressed: false, ability1: false, ability2: false, ability3: false,
-    interactPressed: false, inventoryPressed: false
+    interactPressed: false, inventoryPressed: false,
+    aiming: false, attackReleased: false, aimDirection: new THREE.Vector3(0, 0, -1)
   };
   private keys = new Set<string>();
   private mouse = new THREE.Vector2();
   private raycaster = new THREE.Raycaster();
   private wheel = 0;
   private touchMove = new THREE.Vector2();
+  private aimStart = new THREE.Vector2();
+  private aimPointerId: number | null = null;
+  private aimDrag = new THREE.Vector2();
 
   constructor(private dom: HTMLElement, private camera: THREE.Camera, private ground: THREE.Plane) {
     dom.addEventListener("pointermove", e => {
@@ -54,6 +59,7 @@ export class InputManager {
     window.addEventListener("blur", () => {
       this.keys.clear(); this.touchMove.set(0, 0);
       this.state.mouseDownLeft = false; this.state.mouseDownRight = false;
+      this.state.aiming = false; this.aimPointerId = null;
     });
     window.addEventListener("wheel", e => { this.wheel += e.deltaY; }, { passive: true });
     this.bindTouchControls();
@@ -98,7 +104,35 @@ export class InputManager {
       button.addEventListener("pointercancel", release);
       button.addEventListener("lostpointercapture", release);
     };
-    bindHold("#touch-attack", "attack");
+    const attack = document.querySelector<HTMLElement>("#touch-attack");
+    if (attack) {
+      const releaseAim = () => {
+        if (this.aimPointerId === null) return;
+        this.aimPointerId = null;
+        this.state.aiming = false;
+        this.state.mouseDownLeft = false;
+        this.state.attackReleased = true;
+        attack.classList.remove("aiming");
+      };
+      attack.addEventListener("pointerdown", e => {
+        e.preventDefault();
+        if (this.aimPointerId !== null) return;
+        this.aimPointerId = e.pointerId;
+        this.aimStart.set(e.clientX, e.clientY);
+        this.aimDrag.set(0, 0);
+        this.state.aiming = true;
+        this.state.mouseDownLeft = true;
+        attack.setPointerCapture(e.pointerId);
+        attack.classList.add("aiming");
+      });
+      attack.addEventListener("pointermove", e => {
+        if (e.pointerId !== this.aimPointerId) return;
+        this.aimDrag.set(e.clientX - this.aimStart.x, e.clientY - this.aimStart.y);
+      });
+      attack.addEventListener("pointerup", e => { if (e.pointerId === this.aimPointerId) releaseAim(); });
+      attack.addEventListener("pointercancel", releaseAim);
+      attack.addEventListener("lostpointercapture", releaseAim);
+    }
     bindHold("#touch-dash", "dash");
     bindHold("#touch-skill-1", "ability1");
     bindHold("#touch-skill-2", "ability2");
@@ -131,6 +165,14 @@ export class InputManager {
     this.raycaster.setFromCamera(this.mouse, this.camera);
     const hit = new THREE.Vector3();
     if (this.raycaster.ray.intersectPlane(this.ground, hit)) this.state.mouseWorld.copy(hit);
+    if (this.state.aiming && this.aimDrag.length() > 12) {
+      const right = new THREE.Vector3(1, 0, 0).applyQuaternion(this.camera.quaternion);
+      right.y = 0; right.normalize();
+      const forward = new THREE.Vector3();
+      this.camera.getWorldDirection(forward);
+      forward.y = 0; forward.normalize();
+      this.state.aimDirection.copy(right.multiplyScalar(this.aimDrag.x).add(forward.multiplyScalar(-this.aimDrag.y))).normalize();
+    }
     this.state.wheelDelta = this.wheel;
     this.wheel = 0;
   }
