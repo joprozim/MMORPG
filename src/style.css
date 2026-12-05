@@ -10,3 +10,22 @@
 .inventory-item button:disabled{opacity:.55;background:#31533f}
 .touch-button.attack.aiming{background:linear-gradient(145deg,#e2b85d,#a66b24);box-shadow:0 0 0 5px #ffdc7755,0 0 24px #ffcf5c99;transform:scale(1.06)}
 @media (pointer:coarse),(max-width:700px){.gate-objective{font-size:9px;max-width:180px}}
+
+/* Interface da criação de personagem e árvore de habilidades */
+.character-hud{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;font-size:9px;color:#b9d6e8}
+.character-hud button,.character-card button,.skill-node button{border:1px solid #ffffff35;border-radius:8px;background:#315e70;color:#fff;padding:7px 9px;font-size:9px;font-weight:850}
+#character-panel{display:none;position:fixed;inset:0;z-index:30;align-items:center;justify-content:center;padding:12px;background:#070d15df;pointer-events:auto}
+#character-panel.open{display:flex}
+.character-card{width:min(440px,94vw);max-height:92vh;overflow:auto;padding:18px;border:1px solid #9cb9d288;border-radius:17px;background:linear-gradient(145deg,#202d3b,#111923);box-shadow:0 18px 55px #000b}
+.character-card>strong{display:block;color:#f0d18d;font-size:16px}.character-card p{font-size:11px;color:#c4d2df}
+.character-card label{display:flex;flex-direction:column;gap:5px;margin:9px 0;font-size:10px;color:#d9e5ed}
+.character-card input,.character-card select{width:100%;padding:9px;border:1px solid #ffffff28;border-radius:8px;background:#172330;color:#fff;font:inherit}
+.character-picks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#character-confirm{width:100%;margin:8px 0;background:#287b69;padding:11px}
+.skill-tree{margin-top:12px;padding-top:12px;border-top:1px solid #ffffff22}
+.skill-tree>div:first-child{display:flex;justify-content:space-between;gap:8px;color:#f0d18d;font-size:11px}
+.skill-node{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding:9px;border:1px solid #ffffff1c;border-radius:9px;background:#ffffff08}
+.skill-node strong,.skill-node small{display:block}.skill-node strong{font-size:11px;color:#e5edf4}.skill-node small{margin-top:3px;font-size:9px;color:#aebdca}
+.skill-node button{flex-shrink:0;font-size:8px}.skill-node button:disabled{opacity:.48}
+#touch-controls .defense{right:123px;bottom:32px;background:#60758a}
+@media(pointer:coarse),(max-width:700px){.character-card{padding:14px}.character-card>strong{font-size:14px}.character-hud{font-size:8px}.skill-node{align-items:flex-start}.skill-node button{max-width:112px;white-space:normal}}
