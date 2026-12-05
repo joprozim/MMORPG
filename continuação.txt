@@ -322,3 +322,33 @@ Observação: esta seção registra o planejamento original. Os itens de progres
 - [x] Madeira e insígnias passaram a ser utilizadas em receitas adicionais.
 - [x] Conquista de dez recursos passou a usar o total histórico coletado, independente dos materiais restantes no inventário.
 - [ ] Validar a experiência completa no navegador e em dispositivo móvel.
+
+## Nova expansão — regiões, expedições e atividades secundárias
+**Estado:** planejamento aprovado; nenhuma das áreas ou atividades listadas abaixo deve ser considerada implementada até existir no jogo e passar por testes.
+
+### Novas áreas e objetivos
+- [ ] **Cripta Antiga:** explorar câmaras funerárias, recuperar relíquias e ativar mecanismos secretos.
+- [ ] **Minas Abandonadas:** minerar recursos, investigar túneis, localizar depósitos raros e descobrir passagens soterradas.
+- [ ] **Floresta Corrompida:** coletar ingredientes, investigar a corrupção da região e descobrir sua origem.
+- [ ] **Ruínas Celestes:** superar desafios de exploração, ativar monumentos antigos e recuperar artefatos.
+- [ ] **Fortaleza do Guardião:** concluir a expedição final, enfrentar desafios avançados e revelar a história do Guardião.
+
+### Atividades secundárias e sistemas de mundo
+- [ ] Escoltar caravanas por rotas com perigos e eventos dinâmicos.
+- [ ] Resgatar personagens e escoltá-los até locais seguros.
+- [ ] Resolver enigmas ambientais e mecanismos que abrem caminhos ou recompensas.
+- [ ] Entregar encomendas entre NPCs e regiões.
+- [ ] Descobrir mapas, esconderijos e tesouros.
+- [ ] Colecionar relíquias com registros de coleção e mascotes desbloqueáveis.
+- [ ] Desenvolver reputação individual com NPCs e facções, liberando diálogos, serviços e recompensas.
+- [ ] Construir uma cidade central/hub com ferreiro, alquimista e cartógrafo, além de espaço para novos serviços.
+- [ ] Criar missões semanais com objetivos variados e recompensas próprias.
+- [ ] Criar eventos de temporada com atividades, colecionáveis e recompensas temáticas.
+
+### Regras de implementação
+- [ ] Cada região deve ter identidade visual, trilha/ambiente sonoro quando disponível, recursos, inimigos, pontos de interesse e recompensas próprios.
+- [ ] As áreas devem possuir objetivos principais e opcionais, com progresso claramente exibido ao jogador.
+- [ ] Integrar recompensas das atividades à economia, profissões, inventário, reputação e coleção.
+- [ ] Planejar geração/transição entre regiões e persistência da expedição antes de ampliar o número de mapas.
+- [ ] Implementar em etapas pequenas, preservando o mapa, combate, controles e progressão existentes.
+- [ ] Atualizar README e este arquivo após cada etapa real; só marcar como concluído depois de build e teste de gameplay.
