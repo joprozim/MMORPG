@@ -18,19 +18,23 @@ export class InputManager {
   private mouse = new THREE.Vector2();
   private raycaster = new THREE.Raycaster();
   private wheel = 0;
+  private touchMove = new THREE.Vector2();
 
   constructor(private dom: HTMLElement, private camera: THREE.Camera, private ground: THREE.Plane) {
     dom.addEventListener("pointermove", e => {
+      if (e.pointerType === "touch") return;
       const rect = dom.getBoundingClientRect();
       this.mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       this.mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
     });
     dom.addEventListener("pointerdown", e => {
+      if (e.pointerType === "touch") return;
       if (e.button === 0) this.state.mouseDownLeft = true;
       if (e.button === 2) this.state.mouseDownRight = true;
       if (dom instanceof HTMLCanvasElement) dom.setPointerCapture(e.pointerId);
     });
     window.addEventListener("pointerup", e => {
+      if (e.pointerType === "touch") return;
       if (e.button === 0) this.state.mouseDownLeft = false;
       if (e.button === 2) this.state.mouseDownRight = false;
     });
@@ -47,8 +51,73 @@ export class InputManager {
       }
     });
     window.addEventListener("keyup", e => this.keys.delete(e.code));
-    window.addEventListener("blur", () => { this.keys.clear(); this.state.mouseDownLeft = false; this.state.mouseDownRight = false; });
+    window.addEventListener("blur", () => {
+      this.keys.clear(); this.touchMove.set(0, 0);
+      this.state.mouseDownLeft = false; this.state.mouseDownRight = false;
+    });
     window.addEventListener("wheel", e => { this.wheel += e.deltaY; }, { passive: true });
+    this.bindTouchControls();
+  }
+
+  private bindTouchControls() {
+    const stick = document.querySelector<HTMLElement>("#move-stick");
+    const knob = document.querySelector<HTMLElement>("#move-knob");
+    if (stick && knob) {
+      let pointerId: number | null = null;
+      const radius = 40;
+      const reset = () => {
+        pointerId = null;
+        this.touchMove.set(0, 0);
+        knob.style.transform = "translate(-50%, -50%)";
+      };
+      stick.addEventListener("pointerdown", e => {
+        e.preventDefault();
+        if (pointerId !== null) return;
+        pointerId = e.pointerId;
+        stick.setPointerCapture(pointerId);
+        this.updateStick(e, stick, knob, radius);
+      });
+      stick.addEventListener("pointermove", e => {
+        if (e.pointerId === pointerId) this.updateStick(e, stick, knob, radius);
+      });
+      stick.addEventListener("pointerup", e => { if (e.pointerId === pointerId) reset(); });
+      stick.addEventListener("pointercancel", reset);
+    }
+
+    const bindHold = (selector: string, action: "attack" | "dash" | "ability1" | "ability2" | "ability3") => {
+      const button = document.querySelector<HTMLElement>(selector);
+      if (!button) return;
+      const set = (active: boolean) => {
+        if (action === "attack") this.state.mouseDownLeft = active;
+        else this.state[action] = active;
+      };
+      button.addEventListener("pointerdown", e => { e.preventDefault(); button.setPointerCapture(e.pointerId); set(true); });
+      const release = () => set(false);
+      button.addEventListener("pointerup", release);
+      button.addEventListener("pointercancel", release);
+      button.addEventListener("lostpointercapture", release);
+    };
+    bindHold("#touch-attack", "attack");
+    bindHold("#touch-dash", "dash");
+    bindHold("#touch-skill-1", "ability1");
+    bindHold("#touch-skill-2", "ability2");
+    bindHold("#touch-skill-3", "ability3");
+
+    const interact = document.querySelector<HTMLElement>("#touch-interact");
+    interact?.addEventListener("pointerdown", e => { e.preventDefault(); this.state.interactPressed = true; });
+    const inventory = document.querySelector<HTMLElement>("#touch-inventory");
+    inventory?.addEventListener("pointerdown", e => { e.preventDefault(); this.state.inventoryPressed = true; });
+  }
+
+  private updateStick(e: PointerEvent, stick: HTMLElement, knob: HTMLElement, radius: number) {
+    const rect = stick.getBoundingClientRect();
+    const dx = e.clientX - (rect.left + rect.width / 2);
+    const dy = e.clientY - (rect.top + rect.height / 2);
+    const distance = Math.hypot(dx, dy);
+    const scale = distance > radius ? radius / distance : 1;
+    const x = dx * scale, y = dy * scale;
+    this.touchMove.set(x / radius, -y / radius);
+    knob.style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`;
   }
 
   update() {
@@ -56,8 +125,8 @@ export class InputManager {
     const down = this.keys.has("KeyS") || this.keys.has("ArrowDown");
     const left = this.keys.has("KeyA") || this.keys.has("ArrowLeft");
     const right = this.keys.has("KeyD") || this.keys.has("ArrowRight");
-    this.state.moveX = Number(right) - Number(left);
-    this.state.moveZ = Number(up) - Number(down);
+    this.state.moveX = THREE.MathUtils.clamp(Number(right) - Number(left) + this.touchMove.x, -1, 1);
+    this.state.moveZ = THREE.MathUtils.clamp(Number(up) - Number(down) + this.touchMove.y, -1, 1);
     this.raycaster.setFromCamera(this.mouse, this.camera);
     const hit = new THREE.Vector3();
     if (this.raycaster.ray.intersectPlane(this.ground, hit)) this.state.mouseWorld.copy(hit);
