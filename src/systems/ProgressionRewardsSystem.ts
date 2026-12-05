@@ -5,7 +5,7 @@ import type { DungeonData } from "../world/DungeonGenerator";
 type ResourceKind = "herb" | "ore" | "wood";
 type Node = { mesh: THREE.Group; kind: ResourceKind; collected: boolean };
 type DailyState = { date: string; explore: number; gather: number; craft: number; claimed: boolean };
-type SaveState = { crystals: number; seals: number; herbs: number; ore: number; wood: number; weaponUpgrades: number; armorUpgrades: number; explored: number[]; achievements: string[]; daily: DailyState };
+type SaveState = { crystals: number; seals: number; herbs: number; ore: number; wood: number; totalGathered: number; weaponUpgrades: number; armorUpgrades: number; explored: number[]; achievements: string[]; daily: DailyState };
 
 const STORAGE_KEY = "mmorpg-progression-v2";
 const today = () => { const d = new Date(); return [d.getFullYear(), String(d.getMonth()+1).padStart(2,"0"), String(d.getDate()).padStart(2,"0")].join("-"); };
@@ -38,6 +38,9 @@ export class ProgressionRewardsSystem {
       if (!target) return;
       const action = target.dataset.progressionAction;
       if (action === "potion") this.craftPotion();
+      if (action === "elixir") this.craftElixir();
+      if (action === "repair") this.craftRepairKit();
+      if (action === "tonic") this.craftHunterTonic();
       if (action === "weapon") this.upgrade("weapon");
       if (action === "armor") this.upgrade("armor");
       this.render();
@@ -48,7 +51,7 @@ export class ProgressionRewardsSystem {
 
   private freshDaily(): DailyState { return { date: today(), explore: 0, gather: 0, craft: 0, claimed: false }; }
   private load(): SaveState {
-    const base: SaveState = { crystals: 0, seals: 0, herbs: 0, ore: 0, wood: 0, weaponUpgrades: 0, armorUpgrades: 0, explored: [], achievements: [], daily: this.freshDaily() };
+    const base: SaveState = { crystals: 0, seals: 0, herbs: 0, ore: 0, wood: 0, totalGathered: 0, weaponUpgrades: 0, armorUpgrades: 0, explored: [], achievements: [], daily: this.freshDaily() };
     try {
       const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
       if (!raw || typeof raw !== "object") return base;
@@ -56,6 +59,7 @@ export class ProgressionRewardsSystem {
         ...base, ...raw,
         crystals: Math.max(0, Number(raw.crystals) || 0), seals: Math.max(0, Number(raw.seals) || 0),
         herbs: Math.max(0, Number(raw.herbs) || 0), ore: Math.max(0, Number(raw.ore) || 0), wood: Math.max(0, Number(raw.wood) || 0),
+        totalGathered: Math.max(0, Number.isFinite(Number(raw.totalGathered)) ? Number(raw.totalGathered) : (Number(raw.herbs) || 0) + (Number(raw.ore) || 0) + (Number(raw.wood) || 0)),
         weaponUpgrades: Math.max(0, Number(raw.weaponUpgrades) || 0), armorUpgrades: Math.max(0, Number(raw.armorUpgrades) || 0),
         explored: Array.isArray(raw.explored) ? raw.explored.filter((n: unknown) => Number.isInteger(n)) : [],
         achievements: Array.isArray(raw.achievements) ? raw.achievements.filter((n: unknown) => typeof n === "string") : [],
@@ -101,6 +105,7 @@ export class ProgressionRewardsSystem {
         if (node.kind === "herb") this.state.herbs += 1;
         if (node.kind === "ore") this.state.ore += 1;
         if (node.kind === "wood") this.state.wood += 1;
+        this.state.totalGathered += 1;
         this.state.daily.gather = Math.min(3, this.state.daily.gather + 1);
         this.grantXp(5); this.say("Recurso coletado: " + this.resourceName(node.kind) + " · +5 XP.");
         this.checkDaily(); this.checkAchievements(); this.save();
@@ -129,7 +134,7 @@ export class ProgressionRewardsSystem {
   private checkAchievements() {
     if (this.state.explored.length >= 1) this.unlock("first-room");
     if (this.state.explored.length >= 5) this.unlock("explorer-5");
-    if (this.state.herbs + this.state.ore + this.state.wood >= 10) this.unlock("gather-10");
+    if (this.state.totalGathered >= 10) this.unlock("gather-10");
     if (this.player.stats.level >= 5) this.unlock("level-5");
   }
   private checkDaily() {
@@ -139,11 +144,33 @@ export class ProgressionRewardsSystem {
       this.say("Contrato diário concluído! +60 ouro · +8 cristais · +3 insígnias.");
     }
   }
+  private finishCraft(message: string, xp: number) {
+    this.state.daily.craft = Math.min(1, this.state.daily.craft + 1);
+    this.unlock("first-craft"); this.grantXp(xp); this.checkDaily(); this.save(); this.say(message);
+  }
   private craftPotion() {
     if (this.state.herbs < 2 || this.state.ore < 1) { this.say("Faltam materiais: 2 ervas e 1 minério."); return; }
-    this.state.herbs -= 2; this.state.ore -= 1; this.player.stats.hp = Math.min(this.player.stats.hpMax, this.player.stats.hp + 35);
-    this.state.daily.craft = Math.min(1, this.state.daily.craft + 1);
-    this.unlock("first-craft"); this.grantXp(12); this.checkDaily(); this.save(); this.say("Poção artesanal criada e utilizada: +35 HP · +12 XP.");
+    this.state.herbs -= 2; this.state.ore -= 1;
+    this.player.stats.hp = Math.min(this.player.stats.hpMax, this.player.stats.hp + 35);
+    this.finishCraft("Poção simples preparada e utilizada: até +35 HP · +12 XP.", 12);
+  }
+  private craftElixir() {
+    if (this.state.herbs < 4 || this.state.ore < 2 || this.state.wood < 1 || this.state.crystals < 2) { this.say("Elixir exige 4 ervas, 2 minérios, 1 madeira e 2 cristais."); return; }
+    this.state.herbs -= 4; this.state.ore -= 2; this.state.wood -= 1; this.state.crystals -= 2;
+    this.player.stats.hp = Math.min(this.player.stats.hpMax, this.player.stats.hp + 75);
+    this.finishCraft("Elixir revigorante preparado e utilizado: até +75 HP · +20 XP.", 20);
+  }
+  private craftRepairKit() {
+    if (this.state.ore < 3 || this.state.wood < 4 || this.state.seals < 2) { this.say("Kit de reparo exige 3 minérios, 4 madeiras e 2 insígnias."); return; }
+    this.state.ore -= 3; this.state.wood -= 4; this.state.seals -= 2;
+    this.player.stats.armorDefense += 1; this.player.setArmorVisual(this.player.stats.armorDefense);
+    this.finishCraft("Kit de reforço aplicado: +1 defesa nesta sessão · +25 XP.", 25);
+  }
+  private craftHunterTonic() {
+    if (this.state.herbs < 3 || this.state.wood < 3 || this.state.seals < 2 || this.state.crystals < 3) { this.say("Tônico do arqueiro exige 3 ervas, 3 madeiras, 2 insígnias e 3 cristais."); return; }
+    this.state.herbs -= 3; this.state.wood -= 3; this.state.seals -= 2; this.state.crystals -= 3;
+    this.player.stats.bowDamage += 2;
+    this.finishCraft("Tônico de precisão utilizado: +2 dano do arco nesta sessão · +25 XP.", 25);
   }
   private upgrade(kind: "weapon" | "armor") {
     if (this.state.ore < 2 || this.state.crystals < 3 || this.player.stats.gold < 50) { this.say("Melhoria exige 2 minérios, 3 cristais e 50 moedas."); return; }
@@ -153,24 +180,21 @@ export class ProgressionRewardsSystem {
     this.unlock("first-upgrade"); this.grantXp(20); this.save();
     this.say((kind === "weapon" ? "Arma" : "Armadura") + " aprimorada! +20 XP.");
   }
-  private rarity(level: number) {
-    if (level >= 7) return "LENDÁRIO";
-    if (level >= 5) return "ÉPICO";
-    if (level >= 3) return "RARO";
-    if (level >= 1) return "INCOMUM";
-    return "COMUM";
-  }
   private render() {
     if (!this.panel) return;
     const d = this.state.daily;
-    const weaponRarity = this.rarity(this.state.weaponUpgrades), armorRarity = this.rarity(this.state.armorUpgrades);
     const ach = this.achievements.map(a => '<li class="' + (this.state.achievements.includes(a.id) ? "unlocked" : "") + '"><strong>' + a.name + '</strong><small>' + a.desc + '</small><span>' + (this.state.achievements.includes(a.id) ? "CONCLUÍDA" : "BLOQUEADA") + '</span></li>').join("");
     this.panel.innerHTML = '<div class="progression-head"><div><strong>JORNADA DO AVENTUREIRO</strong><small>Explore, reúna materiais e evolua por vários caminhos.</small></div><button id="progression-close" type="button">FECHAR</button></div>' +
       '<div class="progression-currencies"><span>🪙 ' + this.player.stats.gold + ' ouro</span><span>💎 ' + this.state.crystals + ' cristais</span><span>🏅 ' + this.state.seals + ' insígnias</span></div>' +
       '<div class="progression-columns"><section><h3>CONTRATOS DIÁRIOS</h3><p>Explorar salas <b>' + d.explore + '/3</b></p><p>Coletar recursos <b>' + d.gather + '/3</b></p><p>Fabricar um item <b>' + d.craft + '/1</b></p><small>' + (d.claimed ? "Recompensa diária resgatada." : "Complete as três atividades para receber 60 ouro, 8 cristais e 3 insígnias.") + '</small></section>' +
-      '<section><h3>OFÍCIO E APRIMORAMENTO</h3><p>Ervas: ' + this.state.herbs + ' · Minério: ' + this.state.ore + ' · Madeira: ' + this.state.wood + '</p><button data-progression-action="potion" type="button">FABRICAR POÇÃO · 2 ervas + 1 minério</button>' +
-      '<p>Arma: ' + weaponRarity + ' · +' + this.state.weaponUpgrades + ' melhorias</p><button data-progression-action="weapon" type="button">MELHORAR ARMA · 2 minérios + 3 cristais + 50 ouro</button>' +
-      '<p>Armadura: ' + armorRarity + ' · +' + this.state.armorUpgrades + ' melhorias</p><button data-progression-action="armor" type="button">MELHORAR ARMADURA · 2 minérios + 3 cristais + 50 ouro</button></section></div>' +
+      '<section><h3>OFÍCIOS E FABRICAÇÃO</h3><p>Ervas: ' + this.state.herbs + ' · Minério: ' + this.state.ore + ' · Madeira: ' + this.state.wood + '</p><p>Total histórico coletado: ' + this.state.totalGathered + '</p>' +
+      '<button data-progression-action="potion" type="button">POÇÃO SIMPLES · 2 ervas + 1 minério · cura 35</button>' +
+      '<button data-progression-action="elixir" type="button">ELIXIR REVIGORANTE · 4 ervas + 2 minérios + 1 madeira + 2 cristais · cura 75</button>' +
+      '<button data-progression-action="repair" type="button">KIT DE REFORÇO · 3 minérios + 4 madeiras + 2 insígnias · +1 defesa</button>' +
+      '<button data-progression-action="tonic" type="button">TÔNICO DO ARQUEIRO · 3 ervas + 3 madeiras + 2 insígnias + 3 cristais · +2 dano</button>' +
+      '<h3>APRIMORAMENTO</h3><p>Melhorias de arma: +' + this.state.weaponUpgrades + ' · melhorias de armadura: +' + this.state.armorUpgrades + '</p><small>A raridade dos itens equipáveis é definida aleatoriamente quando equipamentos especiais são encontrados; aprimorar aumenta atributos, não altera a raridade.</small>' +
+      '<button data-progression-action="weapon" type="button">MELHORAR ARMA · 2 minérios + 3 cristais + 50 ouro</button>' +
+      '<button data-progression-action="armor" type="button">MELHORAR ARMADURA · 2 minérios + 3 cristais + 50 ouro</button></section></div>' +
       '<section class="progression-achievements"><h3>CONQUISTAS (' + this.state.achievements.length + '/' + this.achievements.length + ')</h3><ul>' + ach + '</ul></section>' +
       '<small class="progression-note">Progresso salvo localmente neste navegador. Ainda não é sincronizado entre dispositivos ou jogadores.</small>';
     this.panel.querySelector("#progression-close")?.addEventListener("click", () => this.panel?.classList.remove("open"));
