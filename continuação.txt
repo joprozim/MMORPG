@@ -221,3 +221,18 @@ Observação: estas são novas ideias adicionadas ao planejamento. Permanecem co
 - [ ] Balancear classes e habilidades após testes.
 - [ ] Salvar nome, classe, aparência e habilidades entre sessões.
 - [ ] Build e deploy desta etapa aguardando GitHub Actions.
+
+
+## Interface e qualidade — primeira implementação
+- [x] Criado menu principal com opção de iniciar/selecionar personagem e abrir configurações.
+- [x] A tela existente de criação de personagem é aberta ao iniciar uma nova partida.
+- [x] Configurações gráficas baixa/média/alta, com ajuste de resolução interna e controle de sombras.
+- [x] Configuração de volume salva localmente e teste sonoro; ainda não existem trilha nem efeitos sonoros de gameplay.
+- [x] Minimapa 2D atualizado periodicamente com posição do jogador, salas, portão, baú, chefe e sala secreta.
+- [x] Barra de atalhos para três habilidades e mochila, com botões clicáveis.
+- [x] Tutorial inicial em quatro etapas, com opção de pular e registro local de conclusão.
+- [x] Qualidade baixa reduz pixel ratio e desativa sombras para favorecer aparelhos modestos.
+- [ ] Testar menu, seleção, configurações, minimapa, atalhos e tutorial em desktop e celular.
+- [ ] Medir FPS e memória em aparelho fraco e ajustar com base em testes reais.
+- [ ] Integrar volume à trilha e aos efeitos sonoros quando forem implementados.
+- [ ] Build e deploy desta etapa aguardando GitHub Actions.
