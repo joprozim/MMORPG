@@ -166,7 +166,7 @@ export class GameplaySystem {
     this.aimMarker.position.copy(end);
   }
 
-  private fireArrow(direction: THREE.Vector3) {
+  private fireArrow(direction: THREE.Vector3, damage = this.player.stats.bowDamage) {
     this.fireCooldown = 0.42;
     direction.y = 0.035;
     direction.normalize();
@@ -177,7 +177,7 @@ export class GameplaySystem {
     mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), direction);
     mesh.castShadow = true;
     this.scene.add(mesh);
-    this.arrows.push({ mesh, velocity: direction.multiplyScalar(15), life: 1.2 });
+    this.arrows.push({ mesh, velocity: direction.multiplyScalar(15), life: 1.2, damage });
   }
 
   private updateArrows(dt: number) {
@@ -189,7 +189,7 @@ export class GameplaySystem {
       for (const mob of this.mobs) {
         if (!mob.alive) continue;
         if (arrow.mesh.position.distanceTo(mob.root.position.clone().add(new THREE.Vector3(0, 0.45, 0))) < 0.62) {
-          mob.hp -= 30;
+          mob.hp -= arrow.damage;
           mob.hpFill.scale.x = Math.max(0.01, mob.hp / mob.maxHp);
           mob.hpFill.position.x = -0.43 * (1 - mob.hp / mob.maxHp);
           hit = true;
@@ -227,7 +227,7 @@ export class GameplaySystem {
       mob.root.position.y = Math.abs(Math.sin(performance.now() * 0.004 + mob.root.position.x)) * 0.07;
       if (distance < 1.15 && mob.attackTimer <= 0) {
         mob.attackTimer = 1.15;
-        this.player.stats.hp = Math.max(0, this.player.stats.hp - 7);
+        this.player.stats.hp = Math.max(0, this.player.stats.hp - Math.max(1, 7 - this.player.stats.armorDefense));
         this.showMessage("Um monstro acertou você!");
       }
     }
