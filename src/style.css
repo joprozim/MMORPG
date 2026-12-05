@@ -69,3 +69,28 @@ button:disabled{cursor:not-allowed;filter:saturate(.55);opacity:.55}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
 }
+
+
+/* Jornada, ofícios e progressão paralela ao combate */
+.progression-panel{display:none;position:fixed;z-index:35;inset:0;overflow:auto;padding:max(18px,env(safe-area-inset-top)) 14px max(18px,env(safe-area-inset-bottom));background:rgba(5,10,17,.94);backdrop-filter:blur(12px);color:#e8f0f6;align-items:flex-start;justify-content:center}
+.progression-panel.open{display:flex}
+.progression-panel>*{box-sizing:border-box}
+.progression-panel{display:none;flex-direction:column}
+.progression-panel.open{display:flex}
+.progression-head{display:flex;align-items:center;justify-content:space-between;gap:14px;width:min(920px,100%);margin:0 auto 14px;padding:14px;border:1px solid #526b7c;border-radius:14px;background:#142331}
+.progression-head>div{display:flex;flex-direction:column;gap:5px}.progression-head strong{letter-spacing:.08em}.progression-head small,.progression-note{color:#a9bdca}
+.progression-panel button{border:1px solid #65889b;border-radius:9px;padding:10px 12px;background:#24485b;color:#f4fbff;font-weight:700}
+.progression-currencies,.progression-columns,.progression-achievements{width:min(920px,100%);margin:0 auto 12px}
+.progression-currencies{display:flex;gap:9px;flex-wrap:wrap}.progression-currencies span{padding:9px 12px;border-radius:9px;background:#1b3040;border:1px solid #40596b}
+.progression-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.progression-columns section,.progression-achievements{padding:14px;border-radius:13px;border:1px solid #3c5668;background:#132330}
+.progression-panel h3{margin:0 0 12px;color:#a8d9e7;font-size:13px;letter-spacing:.08em}
+.progression-panel p{margin:9px 0;color:#dce8ef;font-size:13px}.progression-panel section small{color:#a9bdca;line-height:1.5}
+.progression-columns section button{width:100%;margin:5px 0 9px;font-size:11px}
+.progression-achievements ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.progression-achievements li{display:grid;gap:3px;padding:9px;border-radius:9px;background:#1a2b39;border:1px solid #354c5d}
+.progression-achievements li.unlocked{border-color:#70bfa2;background:#18372f}
+.progression-achievements li strong{font-size:12px}.progression-achievements li small{font-size:11px}.progression-achievements li span{font-size:10px;color:#9ec8d3}
+.progression-note{display:block;width:min(920px,100%);margin:0 auto 12px;font-size:11px}
+#progression-open{border-color:#5e9d9a}
+@media(max-width:640px){.progression-columns{grid-template-columns:1fr}.progression-achievements ul{grid-template-columns:1fr}.progression-head strong{font-size:13px}.progression-panel{padding-left:10px;padding-right:10px}}
