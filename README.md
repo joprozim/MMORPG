@@ -548,11 +548,8 @@ Ao abrir uma issue, informe navegador e versão, sistema operacional, tipo de di
 ## 20. Segurança e privacidade
 
 A versão atual é executada no navegador e não implementa autenticação de usuários nem comunicação com um servidor de jogo próprio.
-
 As configurações locais utilizam o armazenamento do navegador para preservar preferências e o estado de conclusão do tutorial. Como não há sistema de contas nesta versão, não existe sincronização de preferências ou progresso entre dispositivos.
-
 Não insira credenciais, chaves privadas ou tokens no código-fonte. Informações sensíveis não devem ser enviadas ao repositório.
-
 Caso serviços online sejam adicionados no futuro, será necessário documentar o tratamento de dados, os limites de confiança do cliente e as medidas de segurança correspondentes.
 
 ---
@@ -560,7 +557,6 @@ Caso serviços online sejam adicionados no futuro, será necessário documentar 
 ## 21. Licença e uso
 
 O repositório deve ser consultado para verificar a existência e os termos de uma licença formal. Na ausência de um arquivo de licença, não presuma que o código esteja liberado para redistribuição, sublicenciamento ou uso comercial irrestrito.
-
 Antes de reutilizar código, modelos, imagens, sons ou outros recursos, verifique os direitos e as condições aplicáveis a cada material.
 
 ---
@@ -574,7 +570,6 @@ Antes de reutilizar código, modelos, imagens, sons ou outros recursos, verifiqu
 **Linguagem:** [TypeScript](https://www.typescriptlang.org/)  
 **Hospedagem:** [GitHub Pages](https://pages.github.com/)  
 **Automação:** [GitHub Actions](https://github.com/features/actions)
-
 O projeto é desenvolvido de forma incremental. A documentação acompanha a implementação existente e deve ser revisada sempre que controles, sistemas, comandos ou requisitos forem alterados.
 
 ---
@@ -598,3 +593,8 @@ O projeto é desenvolvido de forma incremental. A documentação acompanha a imp
 | Publicação | GitHub Pages |
 | Workflow | .github/workflows/pages.yml |
 | Histórico de continuidade | continuação.txt |
+### Links úteis
+
+- [Abrir o jogo](https://joprozim.github.io/MMORPG/)
+- [Código-fonte](https://github.com/joprozim/MMORPG)
+- [Issues](https://github.com/joprozim/MMORPG/issues)
