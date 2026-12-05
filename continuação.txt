@@ -12,10 +12,25 @@ Branch: main
 - [~] Build/deploy após a última mudança do Source precisa ser conferido.
 - [~] Colisão e controles precisam de validação em diferentes aparelhos.
 
+## Sistemas de gameplay — primeira versão implementada, aguardando build/teste
+- [x] Adicionado arco visual como arma inicial do personagem.
+- [x] Adicionada animação simples de pernas e movimento do arco durante a caminhada.
+- [x] Criados monstros slime em salas da masmorra, com perseguição, movimento errante e ataques ao jogador.
+- [x] Adicionado disparo de flechas pelo botão ATIRAR ou clique do mouse, com dano e derrota dos monstros.
+- [x] Monstros derrotados concedem XP e deixam cristais/moedas coletáveis por proximidade.
+- [x] Adicionado sistema inicial de nível, XP necessário para próximo nível e aumento de vida máxima.
+- [x] Adicionado baú interativo com recompensa de moedas e XP.
+- [x] Adicionada mochila simples que mostra nível, moedas e arma equipada.
+- [x] HUD atualizada com nível, moedas e barra de XP.
+- [ ] Executar build TypeScript/Vite e corrigir eventuais erros.
+- [ ] Confirmar deploy e testar combate, IA, dano, coleta, baú e mochila no celular.
+- [ ] Habilidades 1/2/3 ainda sem ações funcionais.
+- [ ] Inventário ainda é uma tela informativa simples; não há slots/equipamentos.
+
 ## Sistemas ainda não implementados
-- [ ] Inimigos e IA.
-- [ ] Combate, dano e habilidades funcionais.
-- [ ] Loot, inventário, equipamentos e progressão.
+- [ ] Inimigos variados, chefes e desafios/quests.
+- [ ] Combate avançado, habilidades funcionais e outros tipos de armas.
+- [ ] Loot com itens variados, inventário por slots, equipamentos e progressão expandida.
 - [ ] Hub e transições entre áreas.
 - [ ] Salvamento.
 - [ ] Multiplayer e servidor.
