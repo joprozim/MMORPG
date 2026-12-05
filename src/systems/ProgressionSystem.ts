@@ -34,6 +34,17 @@ export class ProgressionSystem {
   root.add(bg,bar);root.position.copy(p);this.scene.add(root);
   this.enemies.push({root,hp:max,max,speed:boss?1.25:kind==="golem"?.75:2.2,damage:boss?18:kind==="golem"?12:6,cool:1,bar,alive:true,kind});
  }
+ hitByArrow(position:THREE.Vector3,damage:number):boolean {
+  for(const e of this.enemies){
+   if(!e.alive)continue;
+   const dx=e.root.position.x-position.x,dz=e.root.position.z-position.z;
+   const radius=e.kind==="boss"?1.25:e.kind==="golem"?.82:.62;
+   if(dx*dx+dz*dz<radius*radius && Math.abs((e.root.position.y+(e.kind==="bat"?.55:e.kind==="boss"?1.1:.65))-position.y)<1.35){
+    e.hp-=damage;this.bar(e);if(e.hp<=0)this.kill(e);return true;
+   }
+  }
+  return false;
+ }
  update(dt:number){
   this.cooldown=this.cooldown.map(x=>Math.max(0,x-dt));
   [this.input.state.ability1,this.input.state.ability2,this.input.state.ability3].forEach((v,i)=>{if(v&&!this.prev[i])this.skill(i);this.prev[i]=v;});
