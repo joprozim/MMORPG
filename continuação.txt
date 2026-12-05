@@ -265,3 +265,15 @@ Observação: estas são novas ideias adicionadas ao planejamento. Permanecem co
 - [x] Adicionados glossário técnico e checklist de manutenção.
 - [x] README conferido após publicação da alteração: 771 linhas.
 - [ ] Aguardar e conferir o workflow acionado pela atualização da documentação.
+
+
+## Refinamento geral — estabilidade de controles e interface
+- [x] Corrigida a limpeza de entradas ao perder o foco da janela: movimento, ataque, defesa, esquiva, habilidades e interações deixam de ficar pressionados após alternar de aba/aplicativo.
+- [x] Joystick visual e estado de mira são redefinidos ao perder o foco, evitando controles touch presos.
+- [x] Reduzidas alocações temporárias por quadro no cálculo da mira e da posição do mouse, reutilizando vetores.
+- [x] Centralizada a aplicação de qualidade gráfica no método GameEngine.setQuality.
+- [x] Configurações locais agora validam qualidade e limitam volume entre 0 e 100 antes de aplicar valores.
+- [x] Refinados estados de botões, foco de teclado, feedback de interação, áreas seguras de telas móveis e preferência por movimento reduzido.
+- [ ] Conferir build do GitHub Actions após esta atualização.
+- [ ] Testar alternância de abas/aplicativos, botões touch, mira, menu e HUD em celular real.
+- [ ] Confirmar visual e desempenho no jogo publicado; mudanças de CSS e otimizações ainda precisam de validação prática.
