@@ -1,7 +1,7 @@
 import * as THREE from "three";
 
 export type InputState = {
-  moveX: number; moveZ: number; mouseWorld: THREE.Vector3;
+  moveX: number; moveZ: number; mouseWorld: THREE.Vector3; hasMouseInput: boolean;
   mouseDownLeft: boolean; mouseDownRight: boolean; wheelDelta: number;
   dashPressed: boolean; ability1: boolean; ability2: boolean; ability3: boolean;
   interactPressed: boolean; inventoryPressed: boolean;
@@ -10,7 +10,7 @@ export type InputState = {
 
 export class InputManager {
   readonly state: InputState = {
-    moveX: 0, moveZ: 0, mouseWorld: new THREE.Vector3(),
+    moveX: 0, moveZ: 0, mouseWorld: new THREE.Vector3(), hasMouseInput: false,
     mouseDownLeft: false, mouseDownRight: false, wheelDelta: 0,
     dashPressed: false, ability1: false, ability2: false, ability3: false,
     interactPressed: false, inventoryPressed: false,
@@ -28,6 +28,7 @@ export class InputManager {
   constructor(private dom: HTMLElement, private camera: THREE.Camera, private ground: THREE.Plane) {
     dom.addEventListener("pointermove", e => {
       if (e.pointerType === "touch") return;
+      this.state.hasMouseInput = true;
       const rect = dom.getBoundingClientRect();
       this.mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       this.mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
