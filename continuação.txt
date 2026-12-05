@@ -25,6 +25,10 @@ Branch: main
 - [x] Build TypeScript/Vite executado com sucesso no GitHub Actions (run 15).
 - [ ] Deploy ainda aguardando conclusão no GitHub Actions.
 - [ ] Testar combate, IA, dano, coleta, baú e mochila no celular.
+- [x] Adicionada mira manual do arco por arrasto no botão ATIRAR: segurar, arrastar para escolher a direção e soltar para disparar.
+- [x] Adicionada linha de trajetória e marcador no chão durante a mira.
+- [x] Disparo no computador direcionado pela posição do mouse, sem selecionar automaticamente o inimigo mais próximo.
+- [ ] Validar visual e controle da mira manual em celular real e corrigir sensibilidade/direção conforme feedback.
 - [ ] Habilidades 1/2/3 ainda sem ações funcionais.
 - [ ] Inventário ainda é uma tela informativa simples; não há slots/equipamentos.
 
