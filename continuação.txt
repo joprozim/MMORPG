@@ -1,189 +1,38 @@
 # CONTINUAÇÃO — HISTÓRICO DO MMORPG
 
 Repositório: https://github.com/joprozim/MMORPG
-Branch trabalhada: main
-Arquivo de acompanhamento: continuação.txt
-Objetivo: este arquivo serve como histórico de continuidade. Quando o usuário disser "leia o histórico" ou "leia a continuação", abrir este arquivo no GitHub e seguir os estados registrados aqui.
+Branch: main
 
-Legenda:
-- [x] FEITO: arquivo ou etapa já foi criada no repositório.
-- [ ] NÃO FEITO: ainda precisa ser implementado.
-- [~] PARCIAL: existe uma base, mas falta completar ou validar.
+## Estado confirmado
+- [x] Estrutura Three.js + TypeScript + Vite.
+- [x] Masmorra procedural, personagem, câmera e HUD.
+- [x] Controles touch e sistema de colisão implementados no código.
+- [x] GitHub Pages configurado pelo usuário para usar GitHub Actions.
+- [x] Usuário confirmou visualmente que a página agora carrega o cenário 3D.
+- [~] Build/deploy após a última mudança do Source precisa ser conferido.
+- [~] Colisão e controles precisam de validação em diferentes aparelhos.
 
-## 1. O que já foi feito no repositório
+## Sistemas ainda não implementados
+- [ ] Inimigos e IA.
+- [ ] Combate, dano e habilidades funcionais.
+- [ ] Loot, inventário, equipamentos e progressão.
+- [ ] Hub e transições entre áreas.
+- [ ] Salvamento.
+- [ ] Multiplayer e servidor.
 
-- [x] Criado o package.json com scripts do Vite, TypeScript e dependência Three.js.
-- [x] Criado index.html com o canvas do jogo, elementos iniciais da HUD e entrada do Vite.
-- [x] Atualizado index.html com interface de controles touch: joystick, atacar, correr, três botões de habilidade, usar/interagir e bolsa.
-- [x] Criado tsconfig.json com configuração TypeScript estrita.
-- [x] Criado src/style.css com estilos iniciais do jogo e da HUD.
-- [x] Atualizado src/style.css com layout responsivo e botões/joystick para telas touch, incluindo áreas seguras do celular.
-- [x] Criado src/core/EventBus.ts para comunicação por eventos.
-- [x] Criado src/core/InputManager.ts com controles de teclado (WASD/setas), mira pelo mouse e suporte inicial ao zoom pela roda.
-- [x] Atualizado src/core/InputManager.ts com joystick virtual por toque e leitura de botões na tela para celular.
-- [x] Criado src/core/GameEngine.ts com inicialização do Three.js, cena, renderizador, câmera, iluminação, loop de animação e redimensionamento.
-- [x] Criado src/world/DungeonGenerator.ts para gerar salas, corredores, paredes e posições de elementos do mapa.
-- [x] Criado src/world/ChunkBuilder.ts para montar visualmente o piso, paredes e marcadores do cenário.
-- [x] Criado src/entities/Player.ts com personagem 3D simples, movimentação básica, orientação pela mira e animação leve ao andar.
-- [x] Criado src/main.ts para iniciar o jogo, gerar o mapa, criar o jogador, atualizar a câmera e mostrar a vida na HUD.
-- [x] O loop principal chama a atualização dos controles.
-- [x] Atualizado README.md com instruções de instalação, execução e controles.
+## Reforma visual — primeira passada
+- [x] Removida a grade de depuração do chão.
+- [x] Chão e paredes passaram a usar malhas instanciadas para reduzir chamadas de desenho.
+- [x] Adicionadas variações sutis de cor nas pedras e acabamento no topo das paredes.
+- [x] Atualizada a iluminação para uma direção de fantasia sombria, com luz ambiente fria e sombras.
+- [x] Aplicado tone mapping cinematográfico.
+- [x] Câmera aproximada para destacar a exploração e o personagem.
+- [x] Personagem substituído por um aventureiro low-poly com armadura, capuz e espada.
+- [x] HUD e controles touch compactados e redesenhados.
+- [ ] Executar build TypeScript/Vite depois das alterações.
+- [ ] Verificar o deploy do GitHub Actions.
+- [ ] Testar no celular: aparência, joystick, botões, colisão e desempenho.
+- [ ] Ajustar a direção artística após o retorno visual do usuário.
 
-## 2. Estado real do jogo neste momento
-
-- [x] Existe uma estrutura inicial de projeto Three.js + TypeScript + Vite.
-- [x] Existe uma cena 3D inicial.
-- [x] Existe geração procedural básica de masmorra.
-- [x] Existe um personagem controlável com movimentação básica.
-- [x] Existe câmera que acompanha o personagem e zoom.
-- [x] Existe uma HUD inicial com indicador de vida.
-- [x] Existe uma camada de controles touch para celular com joystick e botões na tela.
-- [~] Os botões de ataque e habilidades já enviam estados de entrada, mas ainda não executam ações no jogo porque o sistema de combate e habilidades não foi implementado.
-- [ ] Ainda NÃO é um MMORPG completo.
-- [ ] Ainda NÃO há multiplayer funcional.
-- [ ] Ainda NÃO há combate funcional.
-- [ ] Ainda NÃO há inimigos com inteligência artificial funcional.
-- [ ] Ainda NÃO há sistema completo de inventário, itens, equipamentos ou salvamento.
-- [ ] Ainda NÃO foi confirmado um build ou teste de execução do projeto. Não afirmar que o jogo foi testado até realizar essa validação.
-
-## 3. O que falta fazer
-
-### Mundo e movimentação
-- [x] Implementar colisão circular do jogador com paredes e células vazias do mapa, com deslizamento nos cantos.
-- [x] Impedir que o jogador atravesse paredes ou saia dos limites jogáveis, usando passos curtos de colisão.
-- [ ] Implementar transições entre áreas, salas e masmorras.
-- [ ] Criar o mundo central/hub (HubWorld.ts).
-- [ ] Melhorar geração procedural e variedade dos mapas.
-- [x] Criar controles touch básicos para dispositivos móveis (joystick virtual e botões na tela).
-- [ ] Ajustar e testar os controles em diferentes tamanhos de celular.
-
-### Entidades e combate
-- [ ] Criar Enemy.ts com inimigos que se movimentam e perseguem o jogador.
-- [ ] Criar CombatSystem.ts com dano, alcance, recarga e regras de combate.
-- [ ] Criar Projectile.ts para ataques à distância.
-- [ ] Criar Boss.ts com comportamento e fases de chefe.
-- [ ] Criar efeitos visuais e feedback de dano.
-- [ ] Criar RemotePlayer.ts para representar outros jogadores conectados.
-
-### Itens e progressão
-- [ ] Criar LootDrop.ts para itens derrubados pelos inimigos.
-- [ ] Criar LootSystem.ts para coleta e distribuição de recompensas.
-- [ ] Criar catálogo de itens em src/data/items.ts.
-- [ ] Criar catálogo de inimigos em src/data/enemies.ts.
-- [ ] Criar catálogo de habilidades em src/data/skills.ts.
-- [ ] Criar ProgressionSystem.ts com experiência, níveis e atributos.
-- [ ] Implementar inventário e equipamentos.
-- [ ] Implementar habilidades do jogador.
-
-### Interface, áudio e salvamento
-- [ ] Criar HudController.ts para organizar e atualizar a interface.
-- [ ] Criar InventoryModal.ts para a janela de inventário.
-- [ ] Criar FloatingText.ts para textos flutuantes de dano, cura e recompensas.
-- [ ] Criar ChatBox.ts para o chat do jogo.
-- [ ] Criar AudioSynth.ts para efeitos sonoros e áudio.
-- [ ] Criar SaveSystem.ts para salvar e carregar o progresso.
-
-### Multiplayer e servidor
-- [ ] Criar NetworkClient.ts.
-- [ ] Definir e implementar comunicação cliente-servidor.
-- [ ] Implementar conexão e desconexão de jogadores.
-- [ ] Sincronizar posição, estado e ações dos jogadores.
-- [ ] Implementar servidor autoritativo e validações básicas.
-- [ ] Testar multiplayer com mais de um cliente.
-
-### Testes e entrega
-- [~] Configurado workflow de build/deploy do GitHub Pages; build será executado pelo GitHub Actions após o push.
-- [ ] Corrigir erros de TypeScript ou de build encontrados.
-- [ ] Executar o jogo no navegador e testar teclado, mouse, câmera e geração do mapa.
-- [ ] Testar joystick virtual e botões touch em um celular real.
-- [~] Colisão implementada no código; ainda falta validar visualmente/em execução e testar em diferentes dispositivos.
-- [ ] Atualizar este arquivo sempre que uma tarefa mudar de estado.
-- [ ] Atualizar o README quando os comandos e sistemas do jogo evoluírem.
-
-## 4. Arquivos que já foram criados
-
-- [x] package.json
-- [x] index.html (inclui a camada de controles mobile)
-- [x] tsconfig.json
-- [x] src/style.css (inclui estilos responsivos mobile)
-- [x] src/core/EventBus.ts
-- [x] src/core/InputManager.ts (inclui joystick e entradas touch)
-- [x] src/core/GameEngine.ts
-- [x] src/world/DungeonGenerator.ts
-- [x] src/world/ChunkBuilder.ts
-- [x] src/entities/Player.ts
-- [x] src/main.ts
-- [x] README.md
-
-## 5. Próximos passos recomendados
-
-1. Primeiro implementar colisão confiável entre jogador, paredes e limites do mapa.
-2. Depois criar inimigos básicos com movimentação e perseguição.
-3. Em seguida implementar combate e dano.
-4. Depois adicionar loot, inventário e progressão.
-5. Só então avançar para chefe, hub, salvamento e multiplayer.
-6. Fazer build e testes frequentes após cada etapa.
-
-## 6. Regra de continuidade
-
-Antes de continuar o desenvolvimento:
-1. Ler este arquivo inteiro no repositório joprozim/MMORPG, branch main.
-2. Conferir os arquivos atuais do repositório, pois o código pode ter mudado depois deste registro.
-3. Não recriar arquivos que já existem sem necessidade.
-4. Não marcar uma tarefa como FEITO só porque foi planejada ou descrita: marcar como FEITO somente depois de implementar e conferir.
-5. Se uma etapa estiver pela metade, usar PARCIAL.
-6. Ao terminar novas alterações, atualizar este arquivo com os novos arquivos criados e o estado real de cada tarefa.
-
-## 7. Implementação mais recente — controles para celular
-
-- [x] Adicionado joystick virtual no lado esquerdo da tela para movimentação por toque.
-- [x] Adicionados botões na tela: ATACAR, CORRER, habilidades 1/2/3, USAR e BOLSA.
-- [x] Os botões atualizam os estados de entrada do jogo, incluindo o mapeamento correto do botão CORRER para dash; ataque e habilidades ainda aguardam a implementação dos sistemas correspondentes.
-- [x] CSS adaptado para telas touch, orientação horizontal curta e recortes/áreas seguras do aparelho.
-- [ ] Não foi executado build nem teste em aparelho real nesta etapa.
-
-Última atualização: 2026-12-05.
-
-
-## 8. Implementação — colisão e movimentação
-
-- [x] Criado src/world/DungeonCollision.ts para verificar o espaço ocupado pelo jogador no mapa.
-- [x] Células WALL e EMPTY bloqueiam o jogador; salas, corredores e marcadores continuam caminháveis.
-- [x] Colisão circular com raio de 0,28 unidade, evitando que o personagem encoste o centro na parede.
-- [x] Movimento subdividido em passos curtos e resolução separada dos eixos X/Z para reduzir atravessamento e permitir deslizar ao longo das paredes.
-- [x] Velocidade diagonal normalizada e deslocamento limitado pelo delta de tempo.
-- [x] Player recebe os dados da masmorra e usa o sistema de colisão.
-- [ ] Build TypeScript/Vite e teste real ainda pendentes; não considerar a etapa validada em execução até esses testes.
-- [x] Revisado o teste geométrico: células caminháveis não bloqueiam o personagem; somente WALL/EMPTY e limites externos participam da colisão.
-
-
-
-## 9. Correção da publicação — página aparecendo sem estilo
-
-- [x] Identificado que o HTML estava sendo exibido sem o bundle de produção do Vite: a página mostrava a marcação como conteúdo simples, sem CSS e sem renderização Three.js.
-- [x] Adicionado vite.config.ts com base na raiz do domínio joprozim.github.io.
-- [x] Adicionado workflow .github/workflows/pages.yml para instalar dependências, executar npm run build e publicar a pasta dist no GitHub Pages.
-- [ ] Confirmar que GitHub Pages está configurado para usar GitHub Actions em Settings > Pages.
-- [ ] Aguardar o workflow executar com sucesso e validar o jogo publicado no navegador.
-
-- [x] Corrigido o workflow: removida a opção cache: npm, que falhava porque o repositório não possui package-lock.json/yarn.lock.
-- [ ] Aguardar nova execução do build e deploy; validar visualmente o domínio publicado.
-
-
-## 10. Resultado da publicação
-
-- [x] GitHub Actions executou com sucesso: instalação de dependências, npm run build, upload do artefato e deploy do GitHub Pages.
-- [x] O build de produção foi concluído sem erro.
-- [ ] Conferência visual no celular ainda pendente.
-- [!] URL do projeto: como o repositório é MMORPG (e não joprozim.github.io), o endereço padrão do GitHub Pages é https://joprozim.github.io/MMORPG/ . Não usar apenas https://joprozim.github.io/ para validar este repositório.
-
-
-## 11. Correção real do caminho de publicação
-
-- [x] Confirmado que o repositório se chama MMORPG e é publicado em um subcaminho do GitHub Pages: /MMORPG/.
-- [x] Encontrado o erro: vite.config.ts usava base: "/" (raiz do domínio), fazendo o navegador procurar os bundles JS/CSS fora do subcaminho do projeto.
-- [x] Corrigido vite.config.ts para base: "/MMORPG/".
-- [ ] Aguardar novo workflow após o commit cefa322cc34d1173f3f26e30a25967db3274d3db.
-- [ ] Confirmar build e deploy e verificar os caminhos dos arquivos gerados no dist.
-- [ ] Usuário ainda precisa confirmar visualmente no celular que o cenário 3D voltou.
-- [ ] Não marcar a publicação como validada até a confirmação visual.
+## Regra de continuidade
+Não marcar build, deploy, colisão ou controles como validados sem executar os testes correspondentes. Preservar a movimentação, colisão e entradas existentes ao fazer melhorias visuais. Atualizar este arquivo a cada alteração real.

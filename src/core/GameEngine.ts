@@ -20,25 +20,27 @@ export class GameEngine {
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
-    this.camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 250);
-    this.scene.background = new THREE.Color(0x82949a);
-    this.scene.fog = new THREE.FogExp2(0x82949a, 0.018);
-    this.scene.add(new THREE.HemisphereLight(0xdcecff, 0x273329, 1.5));
-    const sun = new THREE.DirectionalLight(0xffe2b5, 2.1);
-    sun.position.set(18, 32, 12); sun.castShadow = true;
-    sun.shadow.mapSize.set(1024, 1024);
-    sun.shadow.camera.left = -45; sun.shadow.camera.right = 45;
-    sun.shadow.camera.top = 45; sun.shadow.camera.bottom = -45;
-    this.scene.add(sun);
+    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    this.renderer.toneMappingExposure = 1.18;
+    this.camera = new THREE.PerspectiveCamera(52, window.innerWidth / window.innerHeight, 0.1, 180);
+    this.scene.background = new THREE.Color(0x111923);
+    this.scene.fog = new THREE.FogExp2(0x111923, 0.014);
+    this.scene.add(new THREE.HemisphereLight(0xc6d8e8, 0x25212a, 1.35));
+    const moon = new THREE.DirectionalLight(0xc9ddf5, 2.35);
+    moon.position.set(16, 30, 10); moon.castShadow = true;
+    moon.shadow.mapSize.set(1024, 1024);
+    moon.shadow.camera.left = -38; moon.shadow.camera.right = 38;
+    moon.shadow.camera.top = 38; moon.shadow.camera.bottom = -38;
+    moon.shadow.bias = -0.00025; this.scene.add(moon);
+    const fill = new THREE.DirectionalLight(0x668da5, 0.55);
+    fill.position.set(-18, 12, -16); this.scene.add(fill);
     window.addEventListener("resize", this.resizeHandler);
   }
-
   private resize() {
     this.camera.aspect = window.innerWidth / window.innerHeight;
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(window.innerWidth, window.innerHeight);
   }
-
   start(init: () => void) {
     init();
     const loop = () => {
@@ -50,7 +52,6 @@ export class GameEngine {
     };
     this.frame = requestAnimationFrame(loop);
   }
-
   stop() {
     cancelAnimationFrame(this.frame);
     window.removeEventListener("resize", this.resizeHandler);

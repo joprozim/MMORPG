@@ -1,4 +1,35 @@
-*{box-sizing:border-box}html,body,#game{margin:0;width:100%;height:100%;overflow:hidden;background:#101820}body{font-family:Inter,system-ui,Arial,sans-serif;color:#f5f7f8;overscroll-behavior:none}#app{display:block;width:100%;height:100%;outline:none;touch-action:none}.brand{font-weight:900;letter-spacing:.16em;font-size:18px;text-shadow:0 2px 12px #000}.brand span{font-size:9px;color:#85e6bd;letter-spacing:.12em;margin-left:8px}.health{margin-top:12px;width:220px;height:12px;border:1px solid #d8e2df66;background:#111a;border-radius:20px;overflow:hidden}.health div{height:100%;width:100%;background:linear-gradient(90deg,#23c483,#9be8a9);transition:width .15s}.help,.objective{font-size:12px;color:#d7e0e2;margin-top:9px;text-shadow:0 2px 5px #000}.objective{color:#f1d99b}#hud{position:fixed;inset:20px auto auto 20px;pointer-events:none;z-index:2}.mobile-help,#touch-controls{display:none}
-#touch-controls{position:fixed;inset:0;z-index:5;pointer-events:none;touch-action:none}.stick{position:absolute;left:max(22px,env(safe-area-inset-left));bottom:max(24px,env(safe-area-inset-bottom));width:142px;height:142px;border:2px solid #d9f3e455;border-radius:50%;background:#142a2acc;box-shadow:0 4px 22px #0008;pointer-events:auto;touch-action:none}.stick-knob{position:absolute;left:50%;top:50%;width:58px;height:58px;border:2px solid #d9f3e4aa;border-radius:50%;background:#5bc99b99;transform:translate(-50%,-50%);pointer-events:none}.touch-actions{position:absolute;right:max(18px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));width:220px;height:210px;pointer-events:none}.touch-button{position:absolute;border:1px solid #ffffff66;border-radius:50%;color:#fff;font-weight:900;text-shadow:0 1px 3px #000;background:#1b344ddd;box-shadow:0 4px 12px #0008;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none}.touch-button:active{filter:brightness(1.35);transform:scale(.96)}.attack{right:0;bottom:35px;width:78px;height:78px;background:#a94336eF;font-size:13px}.dash{right:88px;bottom:18px;width:58px;height:58px;background:#b07832eF;font-size:10px}.skill{width:46px;height:46px;font-size:16px;background:#4b4aa9ee}.skill#touch-skill-1{right:86px;bottom:100px}.skill#touch-skill-2{right:34px;bottom:145px}.skill#touch-skill-3{right:0;bottom:112px}.utility{width:52px;height:34px;border-radius:12px;font-size:9px;background:#315c66ee}.utility#touch-inventory{right:140px;bottom:118px}.utility#touch-interact{right:140px;bottom:76px}
-@media (pointer:coarse),(max-width:700px){#touch-controls{display:block}.mobile-help{display:block}.desktop-help{display:none}#hud{inset:max(12px,env(safe-area-inset-top)) auto auto max(12px,env(safe-area-inset-left))}.brand{font-size:15px}.health{width:160px;height:10px;margin-top:7px}#health-label,.help,.objective{font-size:10px;margin-top:5px}.objective{max-width:190px}}
-@media (max-height:430px) and (pointer:coarse){.stick{width:112px;height:112px;bottom:12px}.stick-knob{width:48px;height:48px}.touch-actions{transform:scale(.82);transform-origin:bottom right;bottom:10px}#hud{transform:scale(.85);transform-origin:top left}}
+*{box-sizing:border-box}
+html,body,#game{margin:0;width:100%;height:100%;overflow:hidden;background:#101820}
+body{font-family:Inter,system-ui,Arial,sans-serif;color:#f5f7f8;overscroll-behavior:none}
+#app{display:block;width:100%;height:100%;outline:none;touch-action:none}
+#hud{position:fixed;inset:18px auto auto 18px;z-index:2;pointer-events:none;padding:14px 16px;border:1px solid #d8e7f01c;border-radius:16px;background:linear-gradient(135deg,#111b27c9,#1826337a);box-shadow:0 10px 32px #0004;backdrop-filter:blur(8px)}
+.brand{font-weight:900;letter-spacing:.16em;font-size:18px;text-shadow:0 2px 12px #000}
+.brand span{font-size:9px;color:#83e4c0;letter-spacing:.12em;margin-left:8px}
+.health{margin-top:11px;width:220px;height:11px;border:1px solid #d8e2df55;background:#0b111bcc;border-radius:20px;overflow:hidden}
+.health div{height:100%;width:100%;background:linear-gradient(90deg,#25bd8b,#9be8b3);box-shadow:0 0 12px #39dba477;transition:width .15s}
+#health-label,.help,.objective{font-size:12px;color:#d7e0e8;margin-top:8px;text-shadow:0 2px 5px #000}
+.objective{max-width:245px;color:#e9c98c;line-height:1.4}
+.mobile-help,#touch-controls{display:none}
+#touch-controls{position:fixed;inset:0;z-index:5;pointer-events:none;touch-action:none}
+.stick{position:absolute;left:max(18px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));width:122px;height:122px;border:1px solid #c8e8e877;border-radius:50%;background:radial-gradient(circle at 35% 28%,#244657d9,#101d2bdc);box-shadow:0 8px 26px #0008,inset 0 0 20px #8ad5d322;pointer-events:auto;touch-action:none}
+.stick-knob{position:absolute;left:50%;top:50%;width:50px;height:50px;border:2px solid #c4f2e0aa;border-radius:50%;background:linear-gradient(145deg,#6de0b6bb,#258d7dcc);box-shadow:0 3px 12px #0006;transform:translate(-50%,-50%);pointer-events:none}
+.touch-actions{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:190px;height:188px;pointer-events:none}
+.touch-button{position:absolute;border:1px solid #ffffff66;border-radius:50%;color:#fff;font-weight:850;text-shadow:0 1px 3px #000;background:#1b344ddd;box-shadow:0 5px 14px #0008,inset 0 1px #ffffff22;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+.touch-button:active{filter:brightness(1.35);transform:scale(.96)}
+.attack{right:0;bottom:28px;width:68px;height:68px;background:linear-gradient(145deg,#c35b4b,#8c302f);font-size:11px}
+.dash{right:76px;bottom:12px;width:52px;height:52px;background:linear-gradient(145deg,#c18c45,#865522);font-size:9px}
+.skill{width:40px;height:40px;font-size:14px;background:linear-gradient(145deg,#7771d2,#46418f)}
+.skill#touch-skill-1{right:76px;bottom:91px}.skill#touch-skill-2{right:31px;bottom:132px}.skill#touch-skill-3{right:0;bottom:99px}
+.utility{width:46px;height:30px;border-radius:10px;font-size:8px;background:linear-gradient(145deg,#427b83,#244d5b)}
+.utility#touch-inventory{right:123px;bottom:108px}.utility#touch-interact{right:123px;bottom:70px}
+@media (pointer:coarse),(max-width:700px){
+#touch-controls{display:block}.mobile-help{display:block}.desktop-help{display:none}
+#hud{inset:max(10px,env(safe-area-inset-top)) auto auto max(10px,env(safe-area-inset-left));padding:10px 12px;border-radius:13px}
+.brand{font-size:14px}.health{width:150px;height:9px;margin-top:7px}
+#health-label,.help,.objective{font-size:10px;margin-top:5px}.objective{max-width:180px}
+}
+@media (max-height:430px) and (pointer:coarse){
+.stick{width:104px;height:104px;bottom:10px}.stick-knob{width:44px;height:44px}
+.touch-actions{transform:scale(.86);transform-origin:bottom right;bottom:8px}
+#hud{transform:scale(.88);transform-origin:top left}
+}
