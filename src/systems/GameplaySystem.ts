@@ -24,6 +24,8 @@ export class GameplaySystem {
   private drops: Drop[] = [];
   private collision: DungeonCollision;
   private fireCooldown = 0;
+  private aimLine: THREE.Line;
+  private aimMarker: THREE.Mesh;
   private chestUsed = false;
   private chest?: THREE.Group;
   private inventoryOpen = false;
@@ -43,6 +45,19 @@ export class GameplaySystem {
     private dungeon: DungeonData
   ) {
     this.collision = new DungeonCollision(dungeon, 1);
+    this.aimLine = new THREE.Line(
+      new THREE.BufferGeometry(),
+      new THREE.LineBasicMaterial({ color: 0xffdf83, transparent: true, opacity: 0.95 })
+    );
+    this.aimLine.visible = false;
+    this.scene.add(this.aimLine);
+    this.aimMarker = new THREE.Mesh(
+      new THREE.RingGeometry(0.16, 0.23, 24),
+      new THREE.MeshBasicMaterial({ color: 0xffdf83, side: THREE.DoubleSide })
+    );
+    this.aimMarker.rotation.x = -Math.PI / 2;
+    this.aimMarker.visible = false;
+    this.scene.add(this.aimMarker);
     this.spawnMobs();
     this.createChest();
     this.updateHud();
@@ -112,7 +127,15 @@ export class GameplaySystem {
     this.messageTimer = Math.max(0, this.messageTimer - dt);
     if (this.messageTimer === 0 && this.messageEl) this.messageEl.classList.remove("visible");
 
-    if (this.input.state.mouseDownLeft && this.fireCooldown <= 0) this.fireArrow();
+    this.updateAimPreview();
+    if (this.input.state.attackReleased) {
+      this.input.state.attackReleased = false;
+      if (this.fireCooldown <= 0) this.fireArrow(this.input.state.aimDirection.clone());
+    } else if (this.input.state.mouseDownLeft && !this.input.state.aiming && this.fireCooldown <= 0) {
+      const mouseDirection = this.input.state.mouseWorld.clone().sub(this.player.object.position);
+      mouseDirection.y = 0;
+      if (mouseDirection.lengthSq() > 0.05) this.fireArrow(mouseDirection.normalize());
+    }
     this.updateArrows(dt);
     this.updateMobs(dt);
     this.updateDrops(dt);
@@ -130,18 +153,23 @@ export class GameplaySystem {
     this.updateHud();
   }
 
-  private fireArrow() {
-    this.fireCooldown = 0.58;
-    const living = this.mobs.filter(m => m.alive);
-    let target: Mob | undefined;
-    let best = 13;
-    for (const mob of living) {
-      const d = mob.root.position.distanceTo(this.player.object.position);
-      if (d < best) { best = d; target = mob; }
-    }
-    const direction = new THREE.Vector3();
-    if (target) direction.subVectors(target.root.position, this.player.object.position).setY(0.12).normalize();
-    else direction.set(0, 0, -1).applyAxisAngle(new THREE.Vector3(0, 1, 0), this.player.object.rotation.y).normalize();
+  private updateAimPreview() {
+    const aiming = this.input.state.aiming;
+    this.aimLine.visible = aiming;
+    this.aimMarker.visible = aiming;
+    if (!aiming) return;
+    const direction = this.input.state.aimDirection.clone().setY(0).normalize();
+    if (direction.lengthSq() < 0.01) return;
+    const start = this.player.object.position.clone().add(new THREE.Vector3(0, 0.16, 0));
+    const end = start.clone().addScaledVector(direction, 9);
+    this.aimLine.geometry.setFromPoints([start, end]);
+    this.aimMarker.position.copy(end);
+  }
+
+  private fireArrow(direction: THREE.Vector3) {
+    this.fireCooldown = 0.42;
+    direction.y = 0.035;
+    direction.normalize();
     const arrowMat = new THREE.MeshStandardMaterial({ color: 0xd7c29a, metalness: 0.25, roughness: 0.5 });
     const mesh = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.62, 6), arrowMat);
     mesh.rotation.z = Math.PI / 2;
