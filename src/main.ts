@@ -16,7 +16,7 @@ engine.input = new InputManager(canvas, engine.camera, ground);
 const dungeon = new DungeonGenerator().generate({ width: 46, height: 46, roomCount: 10 });
 new ChunkBuilder(engine.scene).build(dungeon, 1);
 
-const player = new Player(engine.input);
+const player = new Player(engine.input, dungeon, 1);
 engine.scene.add(player.object);
 player.setPosition(dungeon.spawn.x - dungeon.width / 2, dungeon.spawn.z - dungeon.height / 2);
 
