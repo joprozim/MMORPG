@@ -11,24 +11,31 @@
       <canvas id="app"></canvas>
       <div id="hud">
         <div class="brand">MMORPG <span>EARLY ACCESS</span></div>
+        <div class="level-row"><strong id="level-label">NÍVEL 1</strong><span id="gold-label">0 moedas</span></div>
         <div class="health"><div id="health-fill"></div></div>
         <div id="health-label">100 / 100 HP</div>
-        <div class="help desktop-help">WASD mover · Mouse mirar · Scroll zoom</div>
+        <div class="xp-bar"><div id="xp-fill"></div></div>
+        <div id="xp-label">0 / 100 XP</div>
+        <div class="help desktop-help">WASD mover · Mouse mirar · Clique atirar</div>
         <div class="help mobile-help">Use o controle na tela para jogar.</div>
-        <div class="objective">Explore a masmorra e encontre a sala do chefe.</div>
+        <div class="objective" id="objective-text">Derrote os monstros e colete recompensas.</div>
+      </div>
+      <div id="game-message" role="status"></div>
+      <div id="inventory-panel">
+        <strong>MOCHILA</strong>
+        <p id="inventory-info">Nível 1 · 0 moedas · Arco e flecha equipado</p>
+        <small>Arma inicial: Arco de Aprendiz</small>
       </div>
       <div id="touch-controls" aria-label="Controles de toque">
-        <div id="move-stick" class="stick" aria-label="Movimentação">
-          <div id="move-knob" class="stick-knob"></div>
-        </div>
+        <div id="move-stick" class="stick" aria-label="Movimentação"><div id="move-knob" class="stick-knob"></div></div>
         <div class="touch-actions">
           <button id="touch-inventory" class="touch-button utility">BOLSA</button>
-          <button id="touch-interact" class="touch-button utility">USAR</button>
+          <button id="touch-interact" class="touch-button utility">ABRIR</button>
           <button id="touch-skill-1" class="touch-button skill">1</button>
           <button id="touch-skill-2" class="touch-button skill">2</button>
           <button id="touch-skill-3" class="touch-button skill">3</button>
           <button id="touch-dash" class="touch-button dash">CORRER</button>
-          <button id="touch-attack" class="touch-button attack">ATACAR</button>
+          <button id="touch-attack" class="touch-button attack">ATIRAR</button>
         </div>
       </div>
     </div>
