@@ -52,3 +52,10 @@ body{font-family:Inter,system-ui,Arial,sans-serif;color:#f5f7f8;overscroll-behav
 
 .gate-objective{font-size:10px;color:#8fe9ff;margin-top:6px;max-width:245px;line-height:1.4;text-shadow:0 2px 6px #000}
 @media (pointer:coarse),(max-width:700px){.gate-objective{font-size:9px;max-width:180px}}
+
+#game-over{display:none;position:fixed;inset:0;z-index:20;align-items:center;justify-content:center;padding:20px;background:#080d14d9;backdrop-filter:blur(7px)}
+#game-over.visible{display:flex}
+.game-over-card{width:min(340px,90vw);padding:26px 22px;border:1px solid #d9a46c88;border-radius:18px;background:linear-gradient(145deg,#263342,#111923);box-shadow:0 20px 70px #000b;text-align:center}
+.game-over-card strong{display:block;color:#ffbd83;font-size:20px;letter-spacing:.08em}
+.game-over-card p{color:#d4dee8;font-size:13px;line-height:1.5}
+#restart-game{margin-top:10px;border:1px solid #ffffff44;border-radius:11px;padding:12px 18px;background:linear-gradient(135deg,#3a9b82,#236b68);color:white;font-weight:900;letter-spacing:.05em}
