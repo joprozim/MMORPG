@@ -29,3 +29,6 @@
 .skill-node button{flex-shrink:0;font-size:8px}.skill-node button:disabled{opacity:.48}
 #touch-controls .defense{right:123px;bottom:32px;background:#60758a}
 @media(pointer:coarse),(max-width:700px){.character-card{padding:14px}.character-card>strong{font-size:14px}.character-hud{font-size:8px}.skill-node{align-items:flex-start}.skill-node button{max-width:112px;white-space:normal}}
+
+/* O HUD usa pointer-events:none para não bloquear o jogo; reativar no botão do personagem. */
+.character-hud button{pointer-events:auto}
