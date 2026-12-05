@@ -15,7 +15,7 @@ type Mob = {
   alive: boolean;
   hpFill: THREE.Mesh;
 };
-type Arrow = { mesh: THREE.Mesh; velocity: THREE.Vector3; life: number };
+type Arrow = { mesh: THREE.Mesh; velocity: THREE.Vector3; life: number; damage: number };
 type Drop = { mesh: THREE.Mesh; value: number; life: number };
 
 export class GameplaySystem {
