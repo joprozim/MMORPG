@@ -205,3 +205,19 @@ Observação: estas são novas ideias adicionadas ao planejamento. Permanecem co
 - [ ] Dungeons com temas diferentes ainda não implementadas.
 - [x] Build TypeScript/Vite aprovada no GitHub Actions (run 47531658335).
 - [ ] Testar no jogo: geração de rotas, sala secreta, loja, portais e evento; validar também no celular.
+
+
+## Personagem — primeira implementação
+- [x] Criada tela inicial para escolher nome, classe, tom de pele e cor da armadura.
+- [x] Adicionadas classes guerreiro, arqueiro e mago com atributos próprios.
+- [x] Atributos de força, defesa, velocidade e inteligência adicionados à ficha do personagem.
+- [x] Criada árvore inicial de habilidades passivas; pontos são recebidos ao subir de nível.
+- [x] Adicionada arma visual específica para guerreiro e mago; arqueiro mantém o arco.
+- [x] Projéteis do ataque básico mudam de aparência conforme a classe.
+- [x] Adicionada animação simples de ataque e postura defensiva.
+- [x] Defesa ativada por Q no teclado ou pelo botão DEF no celular; reduz parte do dano recebido.
+- [ ] Integrar visual de armaduras obtidas/equipadas à aparência do personagem.
+- [ ] Validar criação, classes, atributos, árvore, animações e defesa em jogo e no celular.
+- [ ] Balancear classes e habilidades após testes.
+- [ ] Salvar nome, classe, aparência e habilidades entre sessões.
+- [ ] Build e deploy desta etapa aguardando GitHub Actions.
