@@ -392,6 +392,9 @@ A documentação deve refletir o comportamento real do software. Os itens abaixo
 - A publicação web não substitui testes locais de gameplay.
 Essas limitações identificam funcionalidades que ainda não fazem parte da versão atual ou que precisam de validação adicional.
 ---
+## Menu principal — interface atual
+O menu inicial apresenta a identidade visual do projeto, chamada para iniciar uma expedição, acesso à criação/seleção do personagem, atalho para a Jornada do Aventureiro, configurações e tela Sobre. O layout adapta sua composição para telas menores. A tela Sobre informa o estado de acesso antecipado e evita apresentar conteúdo planejado como funcionalidade já entregue.
+
 ## 16. Roteiro de desenvolvimento
 O roteiro é uma referência de planejamento e não uma promessa de entrega em uma versão específica.
 ### 16.1 Validação do gameplay
