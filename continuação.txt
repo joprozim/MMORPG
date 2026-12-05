@@ -176,3 +176,14 @@ Antes de continuar o desenvolvimento:
 - [x] O build de produção foi concluído sem erro.
 - [ ] Conferência visual no celular ainda pendente.
 - [!] URL do projeto: como o repositório é MMORPG (e não joprozim.github.io), o endereço padrão do GitHub Pages é https://joprozim.github.io/MMORPG/ . Não usar apenas https://joprozim.github.io/ para validar este repositório.
+
+
+## 11. Correção real do caminho de publicação
+
+- [x] Confirmado que o repositório se chama MMORPG e é publicado em um subcaminho do GitHub Pages: /MMORPG/.
+- [x] Encontrado o erro: vite.config.ts usava base: "/" (raiz do domínio), fazendo o navegador procurar os bundles JS/CSS fora do subcaminho do projeto.
+- [x] Corrigido vite.config.ts para base: "/MMORPG/".
+- [ ] Aguardar novo workflow após o commit cefa322cc34d1173f3f26e30a25967db3274d3db.
+- [ ] Confirmar build e deploy e verificar os caminhos dos arquivos gerados no dist.
+- [ ] Usuário ainda precisa confirmar visualmente no celular que o cenário 3D voltou.
+- [ ] Não marcar a publicação como validada até a confirmação visual.
