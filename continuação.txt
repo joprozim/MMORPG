@@ -138,7 +138,7 @@ Antes de continuar o desenvolvimento:
 
 - [x] Adicionado joystick virtual no lado esquerdo da tela para movimentação por toque.
 - [x] Adicionados botões na tela: ATACAR, CORRER, habilidades 1/2/3, USAR e BOLSA.
-- [x] Os botões atualizam os estados de entrada do jogo; ataque e habilidades ainda aguardam a implementação dos sistemas correspondentes.
+- [x] Os botões atualizam os estados de entrada do jogo, incluindo o mapeamento correto do botão CORRER para dash; ataque e habilidades ainda aguardam a implementação dos sistemas correspondentes.
 - [x] CSS adaptado para telas touch, orientação horizontal curta e recortes/áreas seguras do aparelho.
 - [ ] Não foi executado build nem teste em aparelho real nesta etapa.
 
