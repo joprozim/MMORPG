@@ -236,3 +236,17 @@ Observação: estas são novas ideias adicionadas ao planejamento. Permanecem co
 - [ ] Medir FPS e memória em aparelho fraco e ajustar com base em testes reais.
 - [ ] Integrar volume à trilha e aos efeitos sonoros quando forem implementados.
 - [ ] Build e deploy desta etapa aguardando GitHub Actions.
+
+
+## Combate — segunda etapa de implementação
+- [x] Chefes com três padrões telegráficos: impacto em área, investida e golpe frontal amplo; a segunda fase acelera o ritmo.
+- [x] Inimigos com comportamentos distintos: morcegos voam e fazem aproximações laterais; golens avançam lentamente e preparam golpes de área.
+- [x] Esquiva com deslocamento rápido, breve invulnerabilidade e recarga, ativada por Espaço/Shift ou botão CORRER.
+- [x] Bloqueio reduz o dano recebido; esquiva evita o dano quando executada no momento certo.
+- [x] Efeitos visuais para rajada, cura, explosão arcana, impactos, esquiva e ataques telegrafados.
+- [x] Barras de vida dos inimigos e chefes permanecem integradas ao modelo.
+- [x] Dificuldade escala gradualmente com nível e derrotas, aumentando vida, velocidade e dano dos inimigos.
+- [ ] Validar padrões dos chefes, esquiva, bloqueio, habilidades e barras em jogo real, especialmente no celular.
+- [ ] Ajustar balanceamento e desempenho após testes práticos.
+- [ ] Build e deploy desta etapa aguardando GitHub Actions.
+
