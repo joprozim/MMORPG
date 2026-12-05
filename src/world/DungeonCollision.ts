@@ -27,6 +27,23 @@ export class DungeonCollision {
     }
   }
 
+
+  /**
+   * Verifica todo o segmento percorrido por um projétil.
+   * A amostragem impede que flechas rápidas atravessem paredes entre frames.
+   */
+  blocksProjectile(from: THREE.Vector3, to: THREE.Vector3) {
+    const distance = Math.hypot(to.x - from.x, to.z - from.z);
+    const steps = Math.max(1, Math.ceil(distance / (this.cellSize * 0.08)));
+    for (let i = 1; i <= steps; i++) {
+      const t = i / steps;
+      const x = THREE.MathUtils.lerp(from.x, to.x, t);
+      const z = THREE.MathUtils.lerp(from.z, to.z, t);
+      if (this.isBlocked(x, z)) return true;
+    }
+    return false;
+  }
+
   private isBlocked(worldX: number, worldZ: number) {
     const halfWidth = this.dungeon.width * this.cellSize / 2;
     const halfHeight = this.dungeon.height * this.cellSize / 2;
