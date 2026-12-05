@@ -135,13 +135,13 @@ Observação: esta lista consolida as prioridades solicitadas. Recursos já exis
 ## Novas ideias para expansão — mundo, personagem e MMORPG
 
 ### 1. Mundo e exploração — próxima etapa escolhida
-- [ ] Criar mapa com caminhos alternativos e salas secretas.
+- [x] Criar mapa com caminhos alternativos e uma sala secreta com entrada interativa.
 - [ ] Adicionar cidades e vilas exploráveis.
-- [ ] Adicionar NPCs espalhados pelo mundo.
-- [ ] Criar lojas para comprar e vender itens.
+- [~] Primeiro comerciante implementado; ainda faltam outros NPCs e diálogos.
+- [~] Loja inicial implementada para comprar e usar poção; faltam variedade e venda de itens.
 - [ ] Adicionar dungeons com temas diferentes.
-- [ ] Criar portais para viajar entre áreas.
-- [ ] Adicionar eventos aleatórios pelo mapa.
+- [x] Criar portais interativos para viagem rápida entre duas alas da masmorra.
+- [x] Adicionar evento temporizado de suprimentos com recompensa.
 
 ### 2. Personagem
 - [ ] Criar sistema de criação e personalização do personagem.
@@ -203,4 +203,5 @@ Observação: estas são novas ideias adicionadas ao planejamento. Permanecem co
 - [~] Lojas: primeira loja funcional; ainda faltam variedade de produtos, venda de itens e economia completa.
 - [ ] Cidades e vilas exploráveis ainda não implementadas.
 - [ ] Dungeons com temas diferentes ainda não implementadas.
-- [ ] Build e testes de jogo/celular desta etapa precisam ser concluídos antes de considerar a etapa validada.
+- [x] Build TypeScript/Vite aprovada no GitHub Actions (run 47531658335).
+- [ ] Testar no jogo: geração de rotas, sala secreta, loja, portais e evento; validar também no celular.
