@@ -16,7 +16,7 @@ export class ProgressionSystem {
  private quest=document.querySelector<HTMLElement>("#quest-panel"); private msg=document.querySelector<HTMLElement>("#game-message");
  constructor(private scene:THREE.Scene,private input:InputManager,private player:Player,private dungeon:DungeonData){
   this.collision=new DungeonCollision(dungeon,1); this.spawnSpecialEnemies();
-  this.panel?.addEventListener("click",e=>{const b=(e.target as HTMLElement).closest<HTMLButtonElement>("[data-gear]");if(!b)return;const i=Number(b.dataset.gear),it=this.items[i];if(!it)return;if(it.slot==="bow"){this.bow=i;this.player.stats.bowDamage=it.power;}else{this.armor=i;this.player.stats.armorDefense=it.power;}this.renderInventory();this.say(it.name+" equipado!");});
+  this.panel?.addEventListener("click",e=>{const b=(e.target as HTMLElement).closest<HTMLButtonElement>("[data-gear]");if(!b)return;const i=Number(b.dataset.gear),it=this.items[i];if(!it)return;if(it.slot==="bow"){this.bow=i;this.player.stats.bowDamage=it.power;}else{this.armor=i;this.player.stats.armorDefense=it.power;this.player.setArmorVisual(it.power);}this.renderInventory();this.say(it.name+" equipado!");});
  }
  private pos(x:number,z:number){return new THREE.Vector3(x-this.dungeon.width/2,0,z-this.dungeon.height/2);}
  private spawnSpecialEnemies(){
