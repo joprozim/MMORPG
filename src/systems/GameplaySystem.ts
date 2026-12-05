@@ -184,8 +184,20 @@ export class GameplaySystem {
   private updateArrows(dt: number) {
     for (let i = this.arrows.length - 1; i >= 0; i--) {
       const arrow = this.arrows[i];
-      arrow.mesh.position.addScaledVector(arrow.velocity, dt);
+      const previousPosition = arrow.mesh.position.clone();
+      const nextPosition = previousPosition.clone().addScaledVector(arrow.velocity, dt);
       arrow.life -= dt;
+
+      // Paredes bloqueiam a flecha antes de qualquer teste de dano em inimigos.
+      if (this.collision.blocksProjectile(previousPosition, nextPosition)) {
+        this.scene.remove(arrow.mesh);
+        arrow.mesh.geometry.dispose();
+        (arrow.mesh.material as THREE.Material).dispose();
+        this.arrows.splice(i, 1);
+        continue;
+      }
+
+      arrow.mesh.position.copy(nextPosition);
       let hit = false;
       for (const mob of this.mobs) {
         if (!mob.alive) continue;
