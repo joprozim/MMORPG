@@ -39,3 +39,13 @@ body{font-family:Inter,system-ui,Arial,sans-serif;color:#f5f7f8;overscroll-behav
 @media (max-height:430px) and (pointer:coarse){.stick{width:104px;height:104px;bottom:10px}.stick-knob{width:44px;height:44px}.touch-actions{transform:scale(.86);transform-origin:bottom right;bottom:8px}#hud{transform:scale(.88);transform-origin:top left}}
 
 .touch-button.attack.aiming{background:linear-gradient(145deg,#e2b85d,#a66b24);box-shadow:0 0 0 5px #ffdc7755,0 0 24px #ffcf5c99;transform:scale(1.06)}
+
+#inventory-panel{pointer-events:auto;max-height:78vh;overflow:auto;text-align:left}
+.inventory-head{display:flex;align-items:center;justify-content:space-between}
+.inventory-head button,.inventory-item button{border:1px solid #ffffff33;border-radius:8px;background:#345568;color:#fff;padding:7px 10px;font-size:10px;font-weight:800}
+.inventory-list{display:grid;gap:8px;margin-top:12px}
+.inventory-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;border:1px solid #ffffff20;border-radius:10px;background:#ffffff09}
+.inventory-item strong{display:block;font-size:12px;color:#f4d99e}.inventory-item small{display:block;margin-top:3px;font-size:10px;color:#bdcbd5}
+.inventory-item button:disabled{opacity:.55;background:#31533f}
+.quest-objective{font-size:10px;color:#a9d8ff;margin-top:7px;text-shadow:0 2px 5px #000}
+.skill{font-size:8px}
