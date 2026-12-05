@@ -13,9 +13,9 @@ export class UIQualitySystem{
  document.querySelector("#settings-test-audio")?.addEventListener("click",()=>this.preview());document.querySelector("#tutorial-next")?.addEventListener("click",()=>this.next());document.querySelector("#tutorial-skip")?.addEventListener("click",()=>this.finish());
  [1,2,3].forEach(n=>document.querySelector("#hotbar-"+n)?.addEventListener("click",()=>this.cast(n)));document.querySelector("#hotbar-bag")?.addEventListener("click",()=>document.querySelector("#inventory-panel")?.classList.toggle("open"));
  }
- private load():Settings{try{return {...defaults,...JSON.parse(localStorage.getItem("mmorpg-settings-v1")||"{}")};}catch{return {...defaults};}}
+ private load():Settings{try{const saved=JSON.parse(localStorage.getItem("mmorpg-settings-v1")||"{}");const quality:Quality=saved.quality==="low"||saved.quality==="medium"||saved.quality==="high"?saved.quality:defaults.quality;const volume=Number(saved.volume);return {quality,shadows:saved.shadows===true,volume:Number.isFinite(volume)?Math.min(100,Math.max(0,volume)):defaults.volume};}catch{return {...defaults};}}
  private save(){try{localStorage.setItem("mmorpg-settings-v1",JSON.stringify(this.values));}catch{}}
- private apply(){const cap=this.values.quality==="low"?.7:this.values.quality==="medium"?1:1.5;this.engine.renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,cap));this.engine.renderer.shadowMap.enabled=this.values.shadows&&this.values.quality!=="low";this.engine.renderer.shadowMap.needsUpdate=true;this.engine.renderer.setSize(window.innerWidth,window.innerHeight);}
+ private apply(){this.engine.setQuality(this.values.quality,this.values.shadows);}
  private preview(){const C=window.AudioContext;if(!C)return;const c=new C(),o=c.createOscillator(),g=c.createGain();g.gain.value=this.values.volume/100*.08;o.frequency.value=520;o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.16);o.onended=()=>void c.close();}
  private cast(n:number){const s=this.engine.input.state,key=("ability"+n) as "ability1"|"ability2"|"ability3";s[key]=true;requestAnimationFrame(()=>{s[key]=false;});}
  get isBlocking(){return !!(this.menu?.classList.contains("open")||this.settings?.classList.contains("open")||this.tutorial?.classList.contains("open"));}
