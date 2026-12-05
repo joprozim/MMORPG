@@ -24,6 +24,9 @@ export class InputManager {
   private aimStart = new THREE.Vector2();
   private aimPointerId: number | null = null;
   private aimDrag = new THREE.Vector2();
+  private hitPoint = new THREE.Vector3();
+  private cameraRight = new THREE.Vector3();
+  private cameraForward = new THREE.Vector3();
 
   constructor(private dom: HTMLElement, private camera: THREE.Camera, private ground: THREE.Plane) {
     dom.addEventListener("pointermove", e => {
@@ -59,9 +62,23 @@ export class InputManager {
     });
     window.addEventListener("keyup", e => { this.keys.delete(e.code); if (e.code === "KeyQ") this.state.defending = false; if (["Space","ShiftLeft","ShiftRight"].includes(e.code)) this.state.dashPressed = false; });
     window.addEventListener("blur", () => {
-      this.keys.clear(); this.touchMove.set(0, 0);
-      this.state.mouseDownLeft = false; this.state.mouseDownRight = false;
-      this.state.aiming = false; this.aimPointerId = null;
+      this.keys.clear();
+      this.touchMove.set(0, 0);
+      this.wheel = 0;
+      this.state.mouseDownLeft = false;
+      this.state.mouseDownRight = false;
+      this.state.dashPressed = false;
+      this.state.ability1 = false;
+      this.state.ability2 = false;
+      this.state.ability3 = false;
+      this.state.interactPressed = false;
+      this.state.inventoryPressed = false;
+      this.state.defending = false;
+      this.state.attackReleased = false;
+      this.state.aiming = false;
+      this.aimPointerId = null;
+      document.querySelector<HTMLElement>("#move-knob")?.style.setProperty("transform", "translate(-50%, -50%)");
+      document.querySelector<HTMLElement>("#touch-attack")?.classList.remove("aiming");
     });
     window.addEventListener("wheel", e => { this.wheel += e.deltaY; }, { passive: true });
     this.bindTouchControls();
@@ -171,15 +188,16 @@ export class InputManager {
     this.state.moveX = THREE.MathUtils.clamp(Number(right) - Number(left) + this.touchMove.x, -1, 1);
     this.state.moveZ = THREE.MathUtils.clamp(Number(up) - Number(down) + this.touchMove.y, -1, 1);
     this.raycaster.setFromCamera(this.mouse, this.camera);
-    const hit = new THREE.Vector3();
-    if (this.raycaster.ray.intersectPlane(this.ground, hit)) this.state.mouseWorld.copy(hit);
+    if (this.raycaster.ray.intersectPlane(this.ground, this.hitPoint)) this.state.mouseWorld.copy(this.hitPoint);
     if (this.state.aiming && this.aimDrag.length() > 12) {
-      const right = new THREE.Vector3(1, 0, 0).applyQuaternion(this.camera.quaternion);
-      right.y = 0; right.normalize();
-      const forward = new THREE.Vector3();
-      this.camera.getWorldDirection(forward);
-      forward.y = 0; forward.normalize();
-      this.state.aimDirection.copy(right.multiplyScalar(this.aimDrag.x).add(forward.multiplyScalar(-this.aimDrag.y))).normalize();
+      this.cameraRight.set(1, 0, 0).applyQuaternion(this.camera.quaternion);
+      this.cameraRight.y = 0;
+      this.cameraRight.normalize();
+      this.camera.getWorldDirection(this.cameraForward);
+      this.cameraForward.y = 0;
+      this.cameraForward.normalize();
+      this.state.aimDirection.copy(this.cameraRight).multiplyScalar(this.aimDrag.x)
+        .addScaledVector(this.cameraForward, -this.aimDrag.y).normalize();
     }
     this.state.wheelDelta = this.wheel;
     this.wheel = 0;
