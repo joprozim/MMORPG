@@ -106,3 +106,28 @@ Não marcar build, deploy, colisão ou controles como validados sem executar os 
 - [x] A colisão com parede é processada antes da verificação de dano nos inimigos, impedindo acertar inimigos atrás de obstáculos.
 - [ ] Build do GitHub Actions desta correção ainda precisa concluir com sucesso.
 - [ ] Teste em jogo ainda necessário: disparar contra parede, contra inimigo sem obstáculo e contra inimigo atrás da parede.
+
+## Lista consolidada de tarefas pendentes — prioridades do projeto
+
+### Prioridade alta — gameplay
+- [ ] Corrigir e melhorar a geração do mapa, criando caminhos alternativos e salas ramificadas.
+- [ ] Validar o combate contra todos os tipos de inimigos, incluindo inimigos comuns, especiais e chefes.
+- [ ] Melhorar a câmera e a visibilidade do personagem durante a exploração e o combate.
+- [ ] Testar as três habilidades no celular: rajada tripla, poção de cura e explosão arcana.
+- [ ] Criar um inventário completo, com slots reais e sistema funcional de equipamentos.
+
+### Conteúdo e progressão
+- [ ] Adicionar mais tipos de inimigos além dos já existentes.
+- [ ] Adicionar mais chefes e desafios.
+- [ ] Adicionar mais armas e habilidades.
+- [ ] Expandir o loot com itens variados e diferentes recompensas.
+- [ ] Criar missões mais completas, com objetivos e recompensas variadas.
+- [ ] Criar mais áreas e um hub para o jogador.
+
+### Sistemas de MMORPG
+- [ ] Implementar salvamento do progresso do jogador.
+- [ ] Implementar persistência de inventário e equipamentos entre sessões.
+- [ ] Implementar multiplayer para permitir que jogadores compartilhem o mundo.
+- [ ] Criar o servidor responsável por conectar e sincronizar os jogadores.
+
+Observação: esta lista consolida as prioridades solicitadas. Recursos já existentes em versão inicial não contam como concluídos enquanto ainda precisarem de expansão ou validação. Em especial, as três habilidades e alguns equipamentos já existem no código, mas os testes no celular e o inventário completo continuam pendentes.
