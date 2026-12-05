@@ -20,7 +20,7 @@ export class ProgressionSystem {
  }
  private pos(x:number,z:number){return new THREE.Vector3(x-this.dungeon.width/2,0,z-this.dungeon.height/2);}
  private spawnSpecialEnemies(){
-  this.dungeon.rooms.slice(2,-1).forEach((r,i)=>{if(i%2!==0)return;const kind=i%4===0?"golem":"bat";this.makeEnemy(this.pos(r.x+Math.floor(r.w/2),r.z+Math.floor(r.h/2)),kind);});
+  this.dungeon.rooms.slice(1,-1).forEach((r,i)=>{const kind=i%3===0?"golem":"bat";this.makeEnemy(this.pos(r.x+Math.floor(r.w/2),r.z+Math.floor(r.h/2)),kind);});
   const r=this.dungeon.rooms[this.dungeon.rooms.length-1];if(r)this.makeEnemy(this.pos(r.x+Math.floor(r.w/2),r.z+Math.floor(r.h/2)),"boss");
  }
  private makeEnemy(p:THREE.Vector3,kind:Enemy["kind"]){
