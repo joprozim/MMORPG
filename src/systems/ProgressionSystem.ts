@@ -13,7 +13,8 @@ type Enemy = {
   telegraph: THREE.Mesh; wander: THREE.Vector3; wanderTimer: number;
 };
 type Loot = { mesh: THREE.Mesh; kind: "gold" | "potion" | "bow" | "armor"; value: number };
-type Item = { name: string; slot: "bow" | "armor"; power: number; desc: string };
+type Rarity = "COMUM" | "INCOMUM" | "RARO" | "ÉPICO" | "LENDÁRIO";
+type Item = { name: string; slot: "bow" | "armor"; power: number; desc: string; rarity: Rarity };
 type Bolt = { mesh: THREE.Mesh; velocity: THREE.Vector3; life: number; damage: number };
 type Effect = { mesh: THREE.Mesh; life: number; maxLife: number; grow: number };
 
@@ -33,8 +34,8 @@ export class ProgressionSystem {
   private bossDown = false;
   private appliedDifficulty = 1;
   private items: Item[] = [
-    { name: "Arco de Aprendiz", slot: "bow", power: 30, desc: "Dano básico: 30" },
-    { name: "Túnica do Viajante", slot: "armor", power: 0, desc: "Proteção básica" }
+    { name: "Arco de Aprendiz", slot: "bow", power: 30, desc: "Dano básico: 30", rarity: "COMUM" },
+    { name: "Túnica do Viajante", slot: "armor", power: 0, desc: "Proteção básica", rarity: "COMUM" }
   ];
   private bow = 0;
   private armor = 1;
@@ -325,6 +326,7 @@ export class ProgressionSystem {
     };
     add("gold", e.kind === "boss" ? 150 : 25, 0x64d9d0);
     if (e.kind === "boss") { this.bossDown = true; add("bow", 0, 0xf0c76a); add("armor", 0, 0x719acb); this.say("GUARDIÃO DERROTADO! Missão concluída!"); }
+    else if (e.kind === "golem" && Math.random() < .12) add(Math.random() < .5 ? "bow" : "armor", 0, 0x9a82c7);
     else if (Math.random() < .25) add("potion", 1, 0xd84b69);
     while (this.player.stats.xp >= this.player.stats.xpNext) {
       this.player.stats.xp -= this.player.stats.xpNext; this.player.stats.level++;
@@ -334,16 +336,35 @@ export class ProgressionSystem {
     }
   }
 
+  private rollRarity(): Rarity {
+    const roll = Math.random();
+    if (roll < .48) return "COMUM";
+    if (roll < .76) return "INCOMUM";
+    if (roll < .91) return "RARO";
+    if (roll < .98) return "ÉPICO";
+    return "LENDÁRIO";
+  }
+
+  private addGearDrop(slot: "bow" | "armor") {
+    const rarity = this.rollRarity();
+    const multiplier: Record<Rarity, number> = { COMUM: 1, INCOMUM: 1.1, RARO: 1.25, "ÉPICO": 1.45, "LENDÁRIO": 1.75 };
+    const base = slot === "bow" ? 44 : 8;
+    const power = Math.round(base * multiplier[rarity]);
+    const itemName = slot === "bow" ? "Arco do Caçador" : "Armadura do Guardião";
+    const desc = slot === "bow" ? "Dano: " + power : "Redução de dano: " + power;
+    this.items.push({ name: itemName + " — " + rarity, slot, power, desc, rarity });
+  }
+
   private updateLoot(dt: number) {
     for (let i = this.loot.length - 1; i >= 0; i--) {
       const l = this.loot[i]; l.mesh.rotation.y += dt * 2; l.mesh.position.y = .3 + Math.sin(performance.now() * .004 + i) * .07;
       if (l.mesh.position.distanceTo(this.player.object.position) < 1.2) {
         if (l.kind === "gold") this.player.stats.gold += l.value;
         if (l.kind === "potion") this.potions++;
-        if (l.kind === "bow" && !this.items.some(x => x.name === "Arco do Caçador")) this.items.push({ name: "Arco do Caçador", slot: "bow", power: 44, desc: "Dano 44 · Recompensa do Guardião" });
-        if (l.kind === "armor" && !this.items.some(x => x.name === "Armadura do Guardião")) this.items.push({ name: "Armadura do Guardião", slot: "armor", power: 8, desc: "Reduz 8 de dano recebido" });
+        if (l.kind === "bow") this.addGearDrop("bow");
+        if (l.kind === "armor") this.addGearDrop("armor");
         this.scene.remove(l.mesh); l.mesh.geometry.dispose(); (l.mesh.material as THREE.Material).dispose(); this.loot.splice(i, 1);
-        this.say(l.kind === "gold" ? "+" + l.value + " moedas coletadas!" : "Item coletado! Confira a mochila.");
+        this.say(l.kind === "gold" ? "+" + l.value + " moedas coletadas!" : "Recompensa coletada! Confira a mochila e a raridade do item.");
       }
     }
   }
@@ -356,7 +377,7 @@ export class ProgressionSystem {
     if (!this.panel) return;
     const list = this.items.map((it, i) => {
       const on = it.slot === "bow" ? i === this.bow : i === this.armor;
-      return '<div class="inventory-item"><div><strong>' + it.name + '</strong><small>' + it.desc + '</small></div><button data-gear="' + i + '" ' + (on ? "disabled" : "") + '>' + (on ? "EQUIPADO" : "EQUIPAR") + '</button></div>';
+      return '<div class="inventory-item"><div><strong>' + it.name + '</strong><small><b>' + it.rarity + '</b> · ' + it.desc + '</small></div><button data-gear="' + i + '" ' + (on ? "disabled" : "") + '>' + (on ? "EQUIPADO" : "EQUIPAR") + '</button></div>';
     }).join("");
     const p = this.panel.querySelector(".inventory-list"); if (p) p.innerHTML = list;
     const info = this.panel.querySelector("#inventory-info");
