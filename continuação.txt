@@ -250,3 +250,18 @@ Observação: estas são novas ideias adicionadas ao planejamento. Permanecem co
 - [ ] Ajustar balanceamento e desempenho após testes práticos.
 - [ ] Build e deploy desta etapa aguardando GitHub Actions.
 
+
+
+## Documentação do repositório — README revisado
+- [x] README.md reescrito em português com linguagem técnica e profissional.
+- [x] Documentadas visão geral, recursos atuais, tecnologias e pré-requisitos.
+- [x] Documentados comandos de instalação, desenvolvimento, build e pré-visualização.
+- [x] Documentados controles de computador e dispositivos com toque.
+- [x] Explicados criação de personagem, classes, combate, inimigos, chefe e progressão.
+- [x] Explicados exploração procedural, chave, portão, passagem secreta, comerciante, portais e evento.
+- [x] Documentados interface, configurações, arquitetura dos módulos e estrutura do repositório.
+- [x] Incluídas instruções de GitHub Actions e GitHub Pages, testes, solução de problemas e contribuição.
+- [x] Explicitadas as limitações atuais, incluindo ausência de multiplayer, contas e salvamento em nuvem.
+- [x] Adicionados glossário técnico e checklist de manutenção.
+- [x] README conferido após publicação da alteração: 771 linhas.
+- [ ] Aguardar e conferir o workflow acionado pela atualização da documentação.
