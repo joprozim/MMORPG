@@ -30,6 +30,7 @@ export class ChunkBuilder {
       dummy.position.set(tile.x, -0.08, tile.z); dummy.updateMatrix(); floors.setMatrixAt(i, dummy.matrix);
       const noise = this.variation(tile.x, tile.z);
       color.setHex(tile.kind === "CORRIDOR" ? 0x555b63 : 0x77736b).multiplyScalar(0.88 + noise * 0.18);
+      if (tile.kind === "LOCKED_DOOR") color.setHex(0x493c42);
       if (tile.kind === "SPAWN") color.setHex(0x496b68);
       if (tile.kind === "BOSS") color.setHex(0x65434d);
       floors.setColorAt(i, color);
