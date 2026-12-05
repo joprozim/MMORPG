@@ -41,7 +41,7 @@ export class GameEngine {
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(window.innerWidth, window.innerHeight);
   }
-  start(init: () => void) {
+  setQuality(quality: "low" | "medium" | "high", shadows: boolean) {\n    const cap = quality === "low" ? 0.7 : quality === "medium" ? 1 : 1.5;\n    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, cap));\n    this.renderer.shadowMap.enabled = shadows && quality !== "low";\n    this.renderer.shadowMap.needsUpdate = true;\n    this.renderer.setSize(window.innerWidth, window.innerHeight);\n  }\n  start(init: () => void) {
     init();
     const loop = () => {
       this.frame = requestAnimationFrame(loop);
