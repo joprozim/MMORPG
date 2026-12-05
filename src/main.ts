@@ -30,9 +30,9 @@ engine.camera.lookAt(player.object.position);
 engine.updatables.push({
   update(dt) {
     player.update(dt);
+    gateSystem.update(dt);
     gameplay.update(dt);
     progression.update(dt);
-    gateSystem.update(dt);
     if (engine.input.state.wheelDelta) {
       cameraOffset.y = THREE.MathUtils.clamp(cameraOffset.y + Math.sign(engine.input.state.wheelDelta) * 0.9, 8, 22);
       cameraOffset.x = THREE.MathUtils.clamp(cameraOffset.x + Math.sign(engine.input.state.wheelDelta) * 0.75, 7, 17);
