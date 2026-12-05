@@ -48,7 +48,7 @@ export class DungeonCollision {
       for (let z = minCellZ; z <= maxCellZ; z++) {
         const kind = this.dungeon.grid[x]?.[z];
         if (kind === undefined) return true;
-        if (kind !== "EMPTY" && kind !== "WALL") continue;
+        if (kind !== "EMPTY" && kind !== "WALL" && kind !== "LOCKED_DOOR") continue;
 
         const centerX = (x - this.dungeon.width / 2) * this.cellSize;
         const centerZ = (z - this.dungeon.height / 2) * this.cellSize;
