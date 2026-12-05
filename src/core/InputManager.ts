@@ -57,7 +57,7 @@ export class InputManager {
         e.preventDefault(); this.state.inventoryPressed = true;
       }
     });
-    window.addEventListener("keyup", e => { this.keys.delete(e.code); if (e.code === "KeyQ") this.state.defending = false; });
+    window.addEventListener("keyup", e => { this.keys.delete(e.code); if (e.code === "KeyQ") this.state.defending = false; if (["Space","ShiftLeft","ShiftRight"].includes(e.code)) this.state.dashPressed = false; });
     window.addEventListener("blur", () => {
       this.keys.clear(); this.touchMove.set(0, 0);
       this.state.mouseDownLeft = false; this.state.mouseDownRight = false;
