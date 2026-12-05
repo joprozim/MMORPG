@@ -56,3 +56,19 @@ Branch: main
 
 ## Regra de continuidade
 Não marcar build, deploy, colisão ou controles como validados sem executar os testes correspondentes. Preservar a movimentação, colisão e entradas existentes ao fazer melhorias visuais. Atualizar este arquivo a cada alteração real.
+
+
+## Expansão de gameplay — sistemas adicionados, aguardando validação
+- [x] Adicionada classe separada ProgressionSystem conectada ao loop principal.
+- [x] Adicionados inimigos especiais: morcegos voadores e golens mais resistentes.
+- [x] Adicionado Guardião na sala final, com vida elevada, dano maior e aumento de velocidade na segunda fase.
+- [x] Habilidade 1: rajada tripla de projéteis.
+- [x] Habilidade 2: poção de cura com quantidade limitada e cooldown.
+- [x] Habilidade 3: explosão arcana que atinge inimigos próximos.
+- [x] Adicionado objetivo de missão com contador de criaturas e conclusão ao derrotar o Guardião.
+- [x] Adicionados drops de moedas, poções e equipamentos.
+- [x] Adicionado inventário com lista de itens e botões de equipar.
+- [x] Equipamentos alteram dano do arco e defesa do personagem.
+- [ ] Executar build e corrigir erros de compilação/runtime.
+- [ ] Testar habilidades, chefe, missão, drops e inventário no celular.
+- [ ] Persistência de inventário/progresso ainda não implementada.
