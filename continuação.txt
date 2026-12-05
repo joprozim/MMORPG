@@ -277,3 +277,35 @@ Observação: estas são novas ideias adicionadas ao planejamento. Permanecem co
 - [ ] Conferir build do GitHub Actions após esta atualização.
 - [ ] Testar alternância de abas/aplicativos, botões touch, mira, menu e HUD em celular real.
 - [ ] Confirmar visual e desempenho no jogo publicado; mudanças de CSS e otimizações ainda precisam de validação prática.
+
+
+## Progressão e recompensas — primeira implementação de atividades paralelas
+- [x] Criado módulo separado `ProgressionRewardsSystem` para não misturar ofícios e conquistas com a lógica de combate.
+- [x] Adicionada coleta automática de ervas, minérios e madeira em salas da masmorra.
+- [x] Descobrir uma sala pela primeira vez concede XP e cristais, sem exigir derrotar inimigos.
+- [x] Adicionadas três moedas: ouro (já existente), cristais de exploração e insígnias de contratos.
+- [x] Adicionadas raridades progressivas para o equipamento: comum, incomum, raro, épico e lendário, vinculadas ao nível de aprimoramento.
+- [x] Adicionada fabricação de poção com ervas e minério, que recupera vida e concede XP.
+- [x] Adicionado aprimoramento de arma e armadura com custo de materiais, cristais e ouro; os atributos do personagem são atualizados.
+- [x] Adicionadas conquistas para descoberta, coleta, fabricação, aprimoramento e progressão de nível.
+- [x] Adicionados contratos diários de exploração, coleta e fabricação, com recompensa de ouro, cristais e insígnias.
+- [x] Adicionado painel Jornada do Aventureiro e botão de acesso na barra inferior.
+- [x] Progresso de exploração, materiais, moedas especiais, aprimoramentos, conquistas e contrato diário salvo localmente no navegador.
+- [ ] Executar build TypeScript/Vite no GitHub Actions e corrigir eventuais erros.
+- [ ] Testar coleta, fabricação, aprimoramentos, raridades, conquistas, reset diário e persistência no celular.
+- [ ] Integrar raridade ao inventário completo e ao loot de todos os tipos de inimigos.
+- [ ] Criar salvamento no servidor; o salvamento atual é local e não sincroniza dispositivos.
+ 
+### Expansões de conteúdo recomendadas — ainda não implementadas
+- [ ] Criar expedições com vários andares: Cripta Antiga, Minas Abandonadas, Floresta Corrompida, Ruínas Celestes e Fortaleza do Guardião.
+- [ ] Cada andar deve ter objetivo principal e objetivos opcionais, com tema visual, recursos, perigos e recompensas próprias.
+- [ ] Adicionar objetivos sem combate: mapear salas, encontrar relíquias, ativar monumentos, resolver mecanismos, entregar suprimentos e localizar personagens desaparecidos.
+- [ ] Adicionar eventos de mundo com tempo limitado: escoltar uma caravana, defender um acampamento, recuperar carga perdida e investigar anomalias.
+- [ ] Adicionar tarefas de profissão: coleta de ervas, mineração, corte de madeira, preparação de poções e fabricação de equipamentos.
+- [ ] Adicionar coleções de relíquias, mapas antigos, páginas de diário, mascotes e aparências cosméticas.
+- [ ] Adicionar reputação por região e NPCs, liberando receitas, itens e novas histórias.
+- [ ] Adicionar desafios de exploração com medalhas por descobrir todos os pontos de interesse de cada andar.
+- [ ] Adicionar missões semanais e uma trilha de objetivos de temporada, sem exigir login diário obrigatório.
+- [ ] Adicionar uma área central/hub com ferreiro, alquimista, cartógrafo, quadro de contratos, banco e NPCs de história.
+- [ ] Implementar transição real entre andares, geração de mapas temáticos e salvamento da expedição.
+- [ ] Só marcar andares e atividades como concluídos após implementação e teste dentro do jogo.
