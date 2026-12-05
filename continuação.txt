@@ -171,13 +171,15 @@ Observação: esta lista consolida as prioridades solicitadas. Recursos já exis
 - [ ] Criar servidor e sincronização do mundo e dos jogadores.
 
 ### 5. Progressão e recompensas
-- [ ] Criar sistema de raridade dos equipamentos.
-- [ ] Implementar crafting (criação de itens).
-- [ ] Permitir melhorar armas e armaduras.
-- [ ] Adicionar conquistas.
-- [ ] Criar missões diárias.
-- [ ] Adicionar recompensas por exploração.
-- [ ] Criar diferentes tipos de moedas.
+- [x] Criar sistema de raridade aleatória para equipamentos especiais encontrados como saque (Comum, Incomum, Raro, Épico e Lendário), com atributos multiplicados pela categoria.
+- [x] Implementar quatro receitas de ofício: poção simples, elixir revigorante, kit de reforço e tônico do arqueiro.
+- [x] Permitir melhorar arma e armadura com custo de materiais, cristais e ouro.
+- [x] Adicionar conquistas de exploração, coleta histórica, fabricação, aprimoramento e nível.
+- [x] Criar contratos diários de exploração, coleta e fabricação, com recompensa ao concluir os três.
+- [x] Adicionar recompensas por exploração: XP e cristais ao descobrir salas, além de XP por coleta.
+- [x] Criar diferentes moedas: ouro, cristais e insígnias.
+- [ ] Testar o ciclo completo de saque, fabricação, aprimoramentos, conquistas e contratos em jogo real e no celular.
+- [ ] Expandir o inventário para persistir itens e equipamentos entre sessões.
 
 ### 6. Interface e qualidade
 - [ ] Criar menu principal.
@@ -189,7 +191,7 @@ Observação: esta lista consolida as prioridades solicitadas. Recursos já exis
 - [ ] Criar tutorial inicial.
 - [ ] Otimizar o jogo para celulares mais fracos.
 
-Observação: estas são novas ideias adicionadas ao planejamento. Permanecem como tarefas pendentes; nenhuma delas deve ser marcada como implementada sem alteração real no jogo e validação correspondente.
+Observação: esta seção registra o planejamento original. Os itens de progressão foram atualizados no checklist acima e na seção de implementação abaixo; as demais ideias continuam pendentes até serem implementadas e testadas.
 
 
 ## Implementação — primeira etapa de mundo e exploração
@@ -279,23 +281,25 @@ Observação: estas são novas ideias adicionadas ao planejamento. Permanecem co
 - [ ] Confirmar visual e desempenho no jogo publicado; mudanças de CSS e otimizações ainda precisam de validação prática.
 
 
-## Progressão e recompensas — primeira implementação de atividades paralelas
-- [x] Criado módulo separado `ProgressionRewardsSystem` para não misturar ofícios e conquistas com a lógica de combate.
+## Progressão e recompensas — implementação ampliada
+- [x] Criado módulo separado `ProgressionRewardsSystem` para exploração, coleta, ofícios, contratos e conquistas.
 - [x] Adicionada coleta automática de ervas, minérios e madeira em salas da masmorra.
-- [x] Descobrir uma sala pela primeira vez concede XP e cristais, sem exigir derrotar inimigos.
-- [x] Adicionadas três moedas: ouro (já existente), cristais de exploração e insígnias de contratos.
-- [x] Adicionadas raridades progressivas para o equipamento: comum, incomum, raro, épico e lendário, vinculadas ao nível de aprimoramento.
-- [x] Adicionada fabricação de poção com ervas e minério, que recupera vida e concede XP.
-- [x] Adicionado aprimoramento de arma e armadura com custo de materiais, cristais e ouro; os atributos do personagem são atualizados.
-- [x] Adicionadas conquistas para descoberta, coleta, fabricação, aprimoramento e progressão de nível.
+- [x] Cada recurso coletado concede XP e incrementa um contador histórico cumulativo que não diminui quando materiais são consumidos.
+- [x] Descobrir uma sala pela primeira vez na expedição concede 18 XP e 2 cristais.
+- [x] Adicionadas três moedas: ouro, cristais de exploração e insígnias de contratos.
+- [x] Equipamentos especiais agora recebem raridade aleatória real no saque: Comum, Incomum, Raro, Épico ou Lendário.
+- [x] A raridade aplica multiplicadores ao atributo-base e é exibida no nome/descrição do equipamento na mochila; não depende do número de melhorias.
+- [x] Guardião concede dois equipamentos com rolagens independentes de raridade; golens têm chance reduzida de deixar equipamento.
+- [x] Adicionadas quatro receitas usando ervas, minérios, madeira, cristais e insígnias.
+- [x] Adicionado aprimoramento de arma e armadura com custo de materiais, cristais e ouro.
+- [x] Adicionadas conquistas para descoberta, exploração, total histórico coletado, fabricação, aprimoramento e nível.
 - [x] Adicionados contratos diários de exploração, coleta e fabricação, com recompensa de ouro, cristais e insígnias.
-- [x] Adicionado painel Jornada do Aventureiro e botão de acesso na barra inferior.
-- [x] Progresso de exploração, materiais, moedas especiais, aprimoramentos, conquistas e contrato diário salvo localmente no navegador.
-- [ ] Executar build TypeScript/Vite no GitHub Actions e corrigir eventuais erros.
-- [ ] Testar coleta, fabricação, aprimoramentos, raridades, conquistas, reset diário e persistência no celular.
-- [ ] Integrar raridade ao inventário completo e ao loot de todos os tipos de inimigos.
+- [x] Painel Jornada do Aventureiro atualizado com receitas, materiais, total histórico, moedas e aprimoramentos.
+- [x] Materiais, cristais, insígnias, salas exploradas, total histórico de coleta, conquistas e contrato diário salvos localmente no navegador.
+- [ ] Testar coleta, drops de cada raridade, receitas, aprimoramentos, conquistas, reset diário e persistência no celular.
+- [ ] Integrar inventário e equipamentos ao salvamento de personagem entre sessões.
 - [ ] Criar salvamento no servidor; o salvamento atual é local e não sincroniza dispositivos.
- 
+
 ### Expansões de conteúdo recomendadas — ainda não implementadas
 - [ ] Criar expedições com vários andares: Cripta Antiga, Minas Abandonadas, Floresta Corrompida, Ruínas Celestes e Fortaleza do Guardião.
 - [ ] Cada andar deve ter objetivo principal e objetivos opcionais, com tema visual, recursos, perigos e recompensas próprias.
@@ -309,3 +313,12 @@ Observação: estas são novas ideias adicionadas ao planejamento. Permanecem co
 - [ ] Adicionar uma área central/hub com ferreiro, alquimista, cartógrafo, quadro de contratos, banco e NPCs de história.
 - [ ] Implementar transição real entre andares, geração de mapas temáticos e salvamento da expedição.
 - [ ] Só marcar andares e atividades como concluídos após implementação e teste dentro do jogo.
+
+
+## Correções de progressão e documentação — atualização
+- [x] README atualizado com explicação das raridades aleatórias, taxas de raridade, multiplicadores, receitas, moedas, contratos, exploração e limites de salvamento.
+- [x] Checklist antigo da etapa 5 atualizado para refletir os sistemas implementados.
+- [x] Raridade removida do cálculo por número de aprimoramentos e aplicada ao equipamento gerado no saque.
+- [x] Madeira e insígnias passaram a ser utilizadas em receitas adicionais.
+- [x] Conquista de dez recursos passou a usar o total histórico coletado, independente dos materiais restantes no inventário.
+- [ ] Validar a experiência completa no navegador e em dispositivo móvel.
