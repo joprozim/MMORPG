@@ -4,7 +4,7 @@ export type InputState = {
   moveX: number; moveZ: number; mouseWorld: THREE.Vector3; hasMouseInput: boolean;
   mouseDownLeft: boolean; mouseDownRight: boolean; wheelDelta: number;
   dashPressed: boolean; ability1: boolean; ability2: boolean; ability3: boolean;
-  interactPressed: boolean; inventoryPressed: boolean;
+  interactPressed: boolean; inventoryPressed: boolean; defending: boolean;
   aiming: boolean; attackReleased: boolean; aimDirection: THREE.Vector3;
 };
 
@@ -13,7 +13,7 @@ export class InputManager {
     moveX: 0, moveZ: 0, mouseWorld: new THREE.Vector3(), hasMouseInput: false,
     mouseDownLeft: false, mouseDownRight: false, wheelDelta: 0,
     dashPressed: false, ability1: false, ability2: false, ability3: false,
-    interactPressed: false, inventoryPressed: false,
+    interactPressed: false, inventoryPressed: false, defending: false,
     aiming: false, attackReleased: false, aimDirection: new THREE.Vector3(0, 0, -1)
   };
   private keys = new Set<string>();
@@ -52,11 +52,12 @@ export class InputManager {
       if (e.code === "Digit2") this.state.ability2 = true;
       if (e.code === "Digit3") this.state.ability3 = true;
       if (e.code === "KeyF" || e.code === "KeyM") this.state.interactPressed = true;
+      if (e.code === "KeyQ") this.state.defending = true;
       if (e.code === "KeyI" || e.code === "KeyC" || e.code === "Tab") {
         e.preventDefault(); this.state.inventoryPressed = true;
       }
     });
-    window.addEventListener("keyup", e => this.keys.delete(e.code));
+    window.addEventListener("keyup", e => { this.keys.delete(e.code); if (e.code === "KeyQ") this.state.defending = false; });
     window.addEventListener("blur", () => {
       this.keys.clear(); this.touchMove.set(0, 0);
       this.state.mouseDownLeft = false; this.state.mouseDownRight = false;
@@ -138,6 +139,12 @@ export class InputManager {
     bindHold("#touch-skill-1", "ability1");
     bindHold("#touch-skill-2", "ability2");
     bindHold("#touch-skill-3", "ability3");
+    const defense = document.querySelector<HTMLElement>("#touch-defense");
+    defense?.addEventListener("pointerdown", e => { e.preventDefault(); defense.setPointerCapture(e.pointerId); this.state.defending = true; });
+    const releaseDefense = () => { this.state.defending = false; };
+    defense?.addEventListener("pointerup", releaseDefense);
+    defense?.addEventListener("pointercancel", releaseDefense);
+    defense?.addEventListener("lostpointercapture", releaseDefense);
 
     const interact = document.querySelector<HTMLElement>("#touch-interact");
     interact?.addEventListener("pointerdown", e => { e.preventDefault(); this.state.interactPressed = true; });
