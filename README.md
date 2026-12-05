@@ -60,7 +60,7 @@ O combate combina ataques direcionados, projéteis, habilidades com recarga, ini
 - Recompensas de moedas e itens.
 - Equipamento de arco e armadura.
 - Ajuste progressivo da resistência e do dano dos inimigos.
-A progressão é mantida na memória da sessão. Não existe, nesta versão, armazenamento remoto de progresso associado a uma conta.
+A evolução principal do personagem continua vinculada à sessão atual. O módulo de Jornada salva localmente no navegador os materiais, cristais, insígnias, salas exploradas da expedição, total histórico de recursos coletados, conquistas e contratos diários. Esse armazenamento não é uma conta: não sincroniza entre dispositivos e não salva integralmente personagem, ouro, inventário ou equipamentos.
 ### 2.6 Interface
 A interface reúne nível, moedas, nome e classe do personagem, vida, experiência, recarga da esquiva, objetivos, missão, estado da chave e do portão, minimapa, atalhos de habilidades, mochila, mensagens, menu, configurações e tutorial.
 ### 2.7 Configurações
@@ -203,18 +203,37 @@ As criaturas possuem uma representação de vida posicionada sobre o modelo. O p
 ---
 ## 8. Progressão, itens e recompensas
 ### 8.1 Experiência e níveis
-A experiência é concedida após derrotar criaturas e abrir determinadas recompensas. Quando o total alcança o requisito do próximo nível, o sistema realiza a evolução e calcula um novo requisito. A evolução aumenta o nível e a vida máxima do personagem. A vida é restaurada no momento da evolução. O HUD exibe o nível e a experiência atual.
-### 8.2 Moedas
-Moedas são concedidas por derrotar inimigos, abrir o baú e coletar recompensas de exploração. O total disponível é exibido na interface.
-### 8.3 Baú
-Um baú interativo aparece em uma sala da masmorra. Ao se aproximar e interagir, o jogador recebe moedas e experiência. O baú não pode conceder a mesma recompensa repetidamente na mesma sessão.
-### 8.4 Itens equipáveis
-O inventário possui itens de arco e armadura. O jogador pode equipar os itens disponíveis. O equipamento altera os valores correspondentes e, no caso da armadura, pode atualizar a representação visual do personagem.
-### 8.5 Poções
-Poções podem ser recebidas como recompensa de inimigos especiais ou compradas no comerciante. O uso recupera vida até o limite máximo do personagem.
-### 8.6 Recompensas do chefe
-A derrota do Guardião concede uma recompensa de moedas e itens especiais. Os itens de arco e armadura são adicionados ao inventário quando coletados pelo jogador.
----
+A experiência é concedida por combate e por atividades de exploração e ofício. Descobrir uma sala pela primeira vez na expedição concede 18 XP e 2 cristais. Cada recurso coletado concede 5 XP. Quando a experiência alcança o requisito do próximo nível, o personagem evolui, aumenta a vida máxima e recupera a vida. A exploração não exige derrotar criaturas para conceder suas recompensas.
+### 8.2 Moedas e materiais
+A economia inicial utiliza três moedas:
+- **Ouro:** recompensa de combate, baús e contratos; também é utilizado em aprimoramentos.
+- **Cristais:** obtidos ao descobrir salas e em contratos; utilizados em aprimoramentos e receitas.
+- **Insígnias:** recompensa dos contratos diários; utilizadas em receitas de ofício.
+A coleta automática encontra três materiais no mapa: ervas, minérios e madeira. Os materiais são armazenados no painel Jornada do Aventureiro. A madeira e as insígnias participam de receitas de fabricação.
+### 8.3 Raridade real dos equipamentos
+Equipamentos especiais encontrados como saque recebem uma raridade aleatória no momento da coleta. As categorias são **Comum, Incomum, Raro, Épico e Lendário**. Cada categoria aplica um multiplicador ao atributo-base do item: 1,00×, 1,10×, 1,25×, 1,45× e 1,75×, respectivamente. A distribuição atual favorece itens comuns e torna itens lendários raros. Os equipamentos do Guardião fazem rolagens independentes; golens também têm uma pequena chance de deixar um equipamento. A raridade aparece no nome e na descrição do item na mochila. Ela não é determinada pelo número de aprimoramentos.
+### 8.4 Inventário e equipamento
+A mochila recebe os equipamentos especiais encontrados. O jogador pode equipar arcos e armaduras; o item ativo altera o dano do arco ou a defesa. Equipamentos podem ser encontrados em diferentes raridades, e itens repetidos podem ser coletados. O inventário e os equipamentos ainda pertencem à sessão atual e não são sincronizados com servidor.
+### 8.5 Ofícios e receitas
+O painel Jornada do Aventureiro disponibiliza quatro receitas:
+| Receita | Materiais | Efeito |
+| --- | --- | --- |
+| Poção simples | 2 ervas + 1 minério | Recupera até 35 HP e concede 12 XP |
+| Elixir revigorante | 4 ervas + 2 minérios + 1 madeira + 2 cristais | Recupera até 75 HP e concede 20 XP |
+| Kit de reforço | 3 minérios + 4 madeiras + 2 insígnias | Aumenta a defesa em 1 na sessão e concede 25 XP |
+| Tônico do arqueiro | 3 ervas + 3 madeiras + 2 insígnias + 3 cristais | Aumenta o dano do arco em 2 na sessão e concede 25 XP |
+Os consumíveis são preparados e utilizados imediatamente. Os reforços alteram os atributos da sessão atual; não são itens armazenados em slots.
+### 8.6 Aprimoramento de equipamento
+Arma e armadura podem ser aprimoradas separadamente. Cada melhoria custa 2 minérios, 3 cristais e 50 ouros. A melhoria de arma acrescenta 4 pontos ao dano do arco; a melhoria de armadura acrescenta 2 pontos à defesa e pode atualizar o visual do personagem. Aprimoramentos não mudam a raridade aleatória do item.
+### 8.7 Conquistas
+As conquistas iniciais reconhecem a primeira sala descoberta, cinco salas exploradas, dez recursos coletados ao longo do tempo, a primeira fabricação, o primeiro aprimoramento e a chegada ao nível 5. A conquista de coleta utiliza um contador histórico cumulativo: consumir materiais em receitas não reduz o total já coletado.
+### 8.8 Contratos diários
+Os contratos pedem que o jogador descubra três salas, colete três recursos e fabrique um item. Ao concluir as três atividades, a recompensa é de 60 ouros, 8 cristais e 3 insígnias. O progresso diário é reiniciado pela data local do navegador.
+### 8.9 Exploração e baú
+A primeira descoberta de cada sala de uma expedição concede experiência e cristais. Recursos coletáveis aparecem em salas da masmorra. Um baú interativo também concede moedas e experiência e não pode entregar a mesma recompensa repetidamente na sessão.
+### 8.10 Recompensas do chefe e persistência
+A derrota do Guardião concede moedas e equipamentos especiais. Cada peça de equipamento recebida faz sua própria rolagem de raridade. Os golens podem deixar equipamentos adicionais com chance reduzida. Materiais, cristais, insígnias, contador histórico de coleta, conquistas, contratos e salas exploradas são salvos no armazenamento local do navegador. O jogo ainda não possui conta, servidor de progressão ou sincronização entre dispositivos. Ouro, nível, atributos, mochila e equipamentos não são um salvamento completo de personagem e podem ser reiniciados ao recarregar a partida.
+
 ## 9. Exploração da masmorra
 ### 9.1 Geração procedural
 A masmorra é criada por uma grade de células. Salas são posicionadas dentro dos limites do mapa e conectadas por corredores. O gerador verifica sobreposições durante a colocação das salas e tenta construir um número mínimo de áreas válidas.
