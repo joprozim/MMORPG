@@ -78,6 +78,7 @@ Não marcar build, deploy, colisão ou controles como validados sem executar os 
 - [x] Mapa ampliado de 46x46/10 salas para 72x72/16 salas.
 - [x] Progressão espacial: chave azul colocada numa sala anterior ao portão.
 - [x] Portão ancestral bloqueia fisicamente o corredor; só abre com a chave e interação ABRIR.
+- [x] Ordem de atualização ajustada para a interação do portão ter prioridade sobre a interação genérica do baú.
 - [x] Colisão atualizada para tratar LOCKED_DOOR como sólido até o desbloqueio.
 - [x] Objetivo visual de chave/portão adicionado ao HUD.
 - [x] Personagem refeito com pivôs independentes para pernas e braços, balanço de tronco, cabeça e arco durante a caminhada.
