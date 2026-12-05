@@ -131,3 +131,62 @@ Não marcar build, deploy, colisão ou controles como validados sem executar os 
 - [ ] Criar o servidor responsável por conectar e sincronizar os jogadores.
 
 Observação: esta lista consolida as prioridades solicitadas. Recursos já existentes em versão inicial não contam como concluídos enquanto ainda precisarem de expansão ou validação. Em especial, as três habilidades e alguns equipamentos já existem no código, mas os testes no celular e o inventário completo continuam pendentes.
+
+## Novas ideias para expansão — mundo, personagem e MMORPG
+
+### 1. Mundo e exploração
+- [ ] Criar mapa com caminhos alternativos e salas secretas.
+- [ ] Adicionar cidades e vilas exploráveis.
+- [ ] Adicionar NPCs espalhados pelo mundo.
+- [ ] Criar lojas para comprar e vender itens.
+- [ ] Adicionar dungeons com temas diferentes.
+- [ ] Criar portais para viajar entre áreas.
+- [ ] Adicionar eventos aleatórios pelo mapa.
+
+### 2. Personagem
+- [ ] Criar sistema de criação e personalização do personagem.
+- [ ] Adicionar classes de personagem (guerreiro, arqueiro, mago etc.).
+- [ ] Criar árvore de habilidades.
+- [ ] Adicionar atributos: força, defesa, velocidade e inteligência.
+- [ ] Fazer armaduras e roupas aparecerem visualmente no personagem.
+- [ ] Criar animações de ataque, defesa e uso de habilidades.
+
+### 3. Combate
+- [ ] Criar chefes com padrões de ataque diferentes.
+- [ ] Adicionar inimigos com comportamentos variados.
+- [ ] Criar sistema de esquiva.
+- [ ] Criar sistema de bloqueio e defesa.
+- [ ] Adicionar efeitos visuais às habilidades.
+- [ ] Exibir barra de vida dos inimigos.
+- [ ] Criar dificuldade progressiva.
+
+### 4. Sistemas de MMORPG
+- [ ] Implementar multiplayer online.
+- [ ] Criar chat entre jogadores.
+- [ ] Criar grupos e equipes.
+- [ ] Adicionar sistema de amigos.
+- [ ] Criar guildas.
+- [ ] Permitir troca de itens entre jogadores.
+- [ ] Criar ranking de jogadores.
+- [ ] Criar servidor e sincronização do mundo e dos jogadores.
+
+### 5. Progressão e recompensas
+- [ ] Criar sistema de raridade dos equipamentos.
+- [ ] Implementar crafting (criação de itens).
+- [ ] Permitir melhorar armas e armaduras.
+- [ ] Adicionar conquistas.
+- [ ] Criar missões diárias.
+- [ ] Adicionar recompensas por exploração.
+- [ ] Criar diferentes tipos de moedas.
+
+### 6. Interface e qualidade
+- [ ] Criar menu principal.
+- [ ] Criar tela de seleção de personagem.
+- [ ] Adicionar configurações gráficas.
+- [ ] Adicionar configurações de áudio.
+- [ ] Criar minimapa.
+- [ ] Criar barra de atalhos para habilidades e itens.
+- [ ] Criar tutorial inicial.
+- [ ] Otimizar o jogo para celulares mais fracos.
+
+Observação: estas são novas ideias adicionadas ao planejamento. Permanecem como tarefas pendentes; nenhuma delas deve ser marcada como implementada sem alteração real no jogo e validação correspondente.
