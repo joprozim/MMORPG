@@ -6,7 +6,7 @@ export class Player {
  characterClass:"guerreiro"|"arqueiro"|"mago"="arqueiro";
  characterName="Aventureiro";
  readonly object=new THREE.Group();readonly stats={hp:100,hpMax:100,speed:6,level:1,xp:0,xpNext:100,gold:0,bowDamage:30,armorDefense:0,strength:10,defense:5,intelligence:5};
- private collision:DungeonCollision;private gait=0;private leftLeg:THREE.Group;private rightLeg:THREE.Group;private leftArm:THREE.Group;private rightArm:THREE.Group;private torso:THREE.Group;private head:THREE.Group;
+ private collision:DungeonCollision;private gait=0;private leftLeg:THREE.Group;private rightLeg:THREE.Group;private leftArm:THREE.Group;private rightArm:THREE.Group;private torso:THREE.Group;private head:THREE.Group; private armorVisual?:THREE.Group;
  constructor(private input:InputManager,dungeon:DungeonData,cellSize=1){
   this.collision=new DungeonCollision(dungeon,cellSize);
   const armor=new THREE.MeshStandardMaterial({color:0x315d78,roughness:.58,metalness:.18}),trim=new THREE.MeshStandardMaterial({color:0x75b2c4,roughness:.48,metalness:.25}),dark=new THREE.MeshStandardMaterial({color:0x202a35,roughness:.86}),skin=new THREE.MeshStandardMaterial({color:0xd2a982,roughness:.82}),leather=new THREE.MeshStandardMaterial({color:0x80512f,roughness:.82}),metal=new THREE.MeshStandardMaterial({color:0xb4c2c9,metalness:.7,roughness:.32});
@@ -23,6 +23,7 @@ export class Player {
   arc.rotation.z=-Math.PI*.58;cord.position.x=.02;bow.add(arc,cord);bow.position.set(.12,-.18,.2);this.rightArm.add(bow);this.object.add(this.torso);
  }
  setPosition(x:number,z:number){this.object.position.set(x,0,z);}
+ setArmorVisual(power:number){if(!this.armorVisual){this.armorVisual=new THREE.Group();const metal=new THREE.MeshStandardMaterial({color:0xd5b36b,metalness:.62,roughness:.34});for(const x of [-.34,.34]){const pad=new THREE.Mesh(new THREE.SphereGeometry(.17,8,7),metal);pad.position.set(x,1.02,0);pad.castShadow=true;this.armorVisual.add(pad);}const helm=new THREE.Mesh(new THREE.SphereGeometry(.24,10,8,0,Math.PI*2,0,Math.PI*.58),metal);helm.position.set(0,1.62,0);helm.castShadow=true;this.armorVisual.add(helm);this.object.add(this.armorVisual);}this.armorVisual.visible=power>=8;}
  update(dt:number){const {moveX,moveZ,mouseWorld}=this.input.state,len=Math.hypot(moveX,moveZ),moving=len>.08;if(moving){const d=this.stats.speed*Math.min(dt,.05);this.collision.move(this.object.position,moveX/Math.max(1,len)*d,-moveZ/Math.max(1,len)*d);this.gait+=dt*13*Math.min(1,len);}
   const swing=moving?Math.sin(this.gait):0,blend=Math.min(1,dt*(moving?15:11));
   this.leftLeg.rotation.x=THREE.MathUtils.lerp(this.leftLeg.rotation.x,swing*.72,blend);this.rightLeg.rotation.x=THREE.MathUtils.lerp(this.rightLeg.rotation.x,-swing*.72,blend);
