@@ -22,8 +22,9 @@ Branch: main
 - [x] Adicionado baú interativo com recompensa de moedas e XP.
 - [x] Adicionada mochila simples que mostra nível, moedas e arma equipada.
 - [x] HUD atualizada com nível, moedas e barra de XP.
-- [ ] Executar build TypeScript/Vite e corrigir eventuais erros.
-- [ ] Confirmar deploy e testar combate, IA, dano, coleta, baú e mochila no celular.
+- [x] Build TypeScript/Vite executado com sucesso no GitHub Actions (run 15).
+- [ ] Deploy ainda aguardando conclusão no GitHub Actions.
+- [ ] Testar combate, IA, dano, coleta, baú e mochila no celular.
 - [ ] Habilidades 1/2/3 ainda sem ações funcionais.
 - [ ] Inventário ainda é uma tela informativa simples; não há slots/equipamentos.
 
@@ -42,9 +43,9 @@ Branch: main
 - [x] Atualizada a iluminação para uma direção de fantasia sombria, com luz ambiente fria e sombras.
 - [x] Aplicado tone mapping cinematográfico.
 - [x] Câmera aproximada para destacar a exploração e o personagem.
-- [x] Personagem substituído por um aventureiro low-poly com armadura, capuz e espada.
+- [x] Personagem substituído por um aventureiro low-poly com armadura, capuz e arco inicial.
 - [x] HUD e controles touch compactados e redesenhados.
-- [ ] Executar build TypeScript/Vite depois das alterações.
+- [x] Build TypeScript/Vite executado com sucesso após a reforma visual.
 - [ ] Verificar o deploy do GitHub Actions.
 - [ ] Testar no celular: aparência, joystick, botões, colisão e desempenho.
 - [ ] Ajustar a direção artística após o retorno visual do usuário.
