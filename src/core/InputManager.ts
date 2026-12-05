@@ -89,6 +89,7 @@ export class InputManager {
       if (!button) return;
       const set = (active: boolean) => {
         if (action === "attack") this.state.mouseDownLeft = active;
+        else if (action === "dash") this.state.dashPressed = active;
         else this.state[action] = active;
       };
       button.addEventListener("pointerdown", e => { e.preventDefault(); button.setPointerCapture(e.pointerId); set(true); });
