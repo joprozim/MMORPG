@@ -27,6 +27,9 @@ export class ProgressionRewardsSystem {
 
   constructor(private scene: THREE.Scene, private player: Player, private dungeon: DungeonData) {
     this.resetDailyIfNeeded();
+    // Cada masmorra gerada é uma nova expedição; a lista de salas visitadas vale para esta expedição.
+    this.state.explored = [];
+    this.save();
     this.spawnResources();
     document.querySelector("#progression-open")?.addEventListener("click", () => { this.render(); this.panel?.classList.add("open"); });
     document.querySelector("#progression-close")?.addEventListener("click", () => this.panel?.classList.remove("open"));
@@ -94,7 +97,7 @@ export class ProgressionRewardsSystem {
       if (node.collected) continue;
       node.mesh.rotation.y += .012;
       if (node.mesh.position.distanceTo(p) < 1.25) {
-        node.collected = true; this.scene.remove(node.mesh);
+        node.collected = true; this.scene.remove(node.mesh); node.mesh.traverse(o => { const mesh = o as THREE.Mesh; mesh.geometry?.dispose(); if (Array.isArray(mesh.material)) mesh.material.forEach(material => material.dispose()); else mesh.material?.dispose(); });
         if (node.kind === "herb") this.state.herbs += 1;
         if (node.kind === "ore") this.state.ore += 1;
         if (node.kind === "wood") this.state.wood += 1;
