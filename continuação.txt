@@ -165,3 +165,6 @@ Antes de continuar o desenvolvimento:
 - [x] Adicionado workflow .github/workflows/pages.yml para instalar dependências, executar npm run build e publicar a pasta dist no GitHub Pages.
 - [ ] Confirmar que GitHub Pages está configurado para usar GitHub Actions em Settings > Pages.
 - [ ] Aguardar o workflow executar com sucesso e validar o jogo publicado no navegador.
+
+- [x] Corrigido o workflow: removida a opção cache: npm, que falhava porque o repositório não possui package-lock.json/yarn.lock.
+- [ ] Aguardar nova execução do build e deploy; validar visualmente o domínio publicado.
