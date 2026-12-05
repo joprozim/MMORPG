@@ -86,3 +86,15 @@ Não marcar build, deploy, colisão ou controles como validados sem executar os 
 - [ ] Testar geração de mapa, posição da chave, portão, colisões e animação em celular.
 - [ ] Próxima etapa visual: decoração de salas, iluminação local, salas especiais e variedade de arquitetura.
 - [ ] Ainda não há salvamento persistente de chave/portão.
+
+
+## Correção de gameplay — combate, derrota e orientação
+- [x] Flechas agora verificam colisão horizontal e vertical com hitbox mais tolerante nos slimes.
+- [x] Flechas também causam dano aos inimigos especiais e ao Guardião por integração entre GameplaySystem e ProgressionSystem.
+- [x] Personagem passa a olhar para a direção do movimento no controle touch e para a direção da mira enquanto mira.
+- [x] Mouse só controla a orientação depois de receber movimento real do mouse, evitando rotação aleatória no celular.
+- [x] HP zerado agora pausa a atualização da partida e mostra tela de derrota com botão para reiniciar.
+- [ ] Build do GitHub Actions e publicação desta correção ainda precisam ser conferidas.
+- [ ] Testar no celular: flechas contra cada tipo de inimigo, habilidades, derrota/reinício e orientação.
+- [ ] Reforma da geração do mapa (salas com rotas alternativas e ramificações) ainda pendente; o mapa atual ainda pode parecer linear.
+- [ ] Câmera e visibilidade do personagem ainda precisam de validação visual em aparelho real.
