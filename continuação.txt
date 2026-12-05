@@ -168,3 +168,11 @@ Antes de continuar o desenvolvimento:
 
 - [x] Corrigido o workflow: removida a opção cache: npm, que falhava porque o repositório não possui package-lock.json/yarn.lock.
 - [ ] Aguardar nova execução do build e deploy; validar visualmente o domínio publicado.
+
+
+## 10. Resultado da publicação
+
+- [x] GitHub Actions executou com sucesso: instalação de dependências, npm run build, upload do artefato e deploy do GitHub Pages.
+- [x] O build de produção foi concluído sem erro.
+- [ ] Conferência visual no celular ainda pendente.
+- [!] URL do projeto: como o repositório é MMORPG (e não joprozim.github.io), o endereço padrão do GitHub Pages é https://joprozim.github.io/MMORPG/ . Não usar apenas https://joprozim.github.io/ para validar este repositório.
