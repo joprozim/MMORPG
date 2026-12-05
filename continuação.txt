@@ -134,7 +134,7 @@ Observação: esta lista consolida as prioridades solicitadas. Recursos já exis
 
 ## Novas ideias para expansão — mundo, personagem e MMORPG
 
-### 1. Mundo e exploração
+### 1. Mundo e exploração — próxima etapa escolhida
 - [ ] Criar mapa com caminhos alternativos e salas secretas.
 - [ ] Adicionar cidades e vilas exploráveis.
 - [ ] Adicionar NPCs espalhados pelo mundo.
