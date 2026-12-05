@@ -154,3 +154,5 @@ Antes de continuar o desenvolvimento:
 - [x] Velocidade diagonal normalizada e deslocamento limitado pelo delta de tempo.
 - [x] Player recebe os dados da masmorra e usa o sistema de colisão.
 - [ ] Build TypeScript/Vite e teste real ainda pendentes; não considerar a etapa validada em execução até esses testes.
+- [x] Revisado o teste geométrico: células caminháveis não bloqueiam o personagem; somente WALL/EMPTY e limites externos participam da colisão.
+
